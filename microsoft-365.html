@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Build internal apps in Teams and SharePoint | Polymai for Microsoft 365</title>
+    <meta name="description" content="Build internal apps with Microsoft 365 Copilot in Teams, publish to SharePoint and manage access. See licence requirements, Windows agent options and admin setup.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Polymai">
+    <meta name="application-name" content="Polymai">
+    <meta name="theme-color" content="#fbfbf7">
+    <link rel="canonical" href="https://polymai.com/microsoft-365.html">
+    <link rel="alternate" type="text/plain" href="https://polymai.com/llms.txt" title="Polymai answer-engine summary">
+    <meta property="og:site_name" content="Polymai">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Build internal apps in Teams and SharePoint | Polymai for Microsoft 365">
+    <meta property="og:description" content="Build internal apps with Microsoft 365 Copilot in Teams, publish to SharePoint and manage access. See licence requirements, Windows agent options and admin setup.">
+    <meta property="og:url" content="https://polymai.com/microsoft-365.html">
+    <meta property="og:image" content="https://polymai.com/assets/microsoft-365/builder-add-menu.jpg">
+    <meta property="og:image:width" content="1366">
+    <meta property="og:image:height" content="768">
+    <meta property="og:image:alt" content="The Polymai builder asking what to build, with its add menu open.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Build internal apps in Teams and SharePoint | Polymai for Microsoft 365">
+    <meta name="twitter:description" content="Build internal apps with Microsoft 365 Copilot in Teams, publish to SharePoint and manage access. See licence requirements, Windows agent options and admin setup.">
+    <meta name="twitter:image" content="https://polymai.com/assets/microsoft-365/builder-add-menu.jpg">
+    <meta name="twitter:image:alt" content="The Polymai builder asking what to build, with its add menu open.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/microsoft-365.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://polymai.com/microsoft-365.html#webpage",
+            "url": "https://polymai.com/microsoft-365.html",
+            "name": "Polymai for Microsoft 365",
+            "description": "Build internal apps with Microsoft 365 Copilot in Teams, publish to SharePoint and manage access. See licence requirements, Windows agent options and admin setup.",
+            "about": {
+              "@id": "https://polymai.com/microsoft-365.html#software"
+            },
+            "publisher": {
+              "@id": "https://polymai.com/#organization"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://polymai.com/microsoft-365.html#software",
+            "name": "Polymai for Microsoft 365",
+            "applicationCategory": "BusinessApplication",
+            "url": "https://polymai.com/microsoft-365.html",
+            "publisher": {
+              "@id": "https://polymai.com/#organization"
+            },
+            "softwareRequirements": "SharePoint Online; Microsoft Teams for the Teams experience",
+            "description": "Build internal apps with Microsoft 365 Copilot in Teams, publish to SharePoint and manage access. See licence requirements, Windows agent options and admin setup."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://polymai.com/microsoft-365.html#breadcrumbs",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://polymai.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Microsoft 365",
+                "item": "https://polymai.com/microsoft-365.html"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://polymai.com/microsoft-365.html#details",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is Polymai installed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Polymai is a SharePoint Framework solution that appears as a Teams app. An administrator downloads the package from their Polymai account and deploys it through the organisation's SharePoint app catalog. People use it as a personal app or as a channel tab."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my app files and records stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In your tenant. Projects, app files, records, and uploaded documents are saved in SharePoint lists and libraries created for each app. Some features use a private Polymai folder in the user's OneDrive, and builder preferences stay in the browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which permissions does it use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only delegated Microsoft Graph permissions, so Polymai can reach no more than the signed-in person. An administrator approves them once. Mail access is used to create drafts that people send themselves; Polymai never sends email. The full list is in the privacy notice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is AI used?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Requests go to Microsoft 365 Copilot through Microsoft Graph, under each user's own licence and your agreement with Microsoft. If someone chooses Codex or Claude Code instead, Polymai Connect passes the build request to that local tool and its configured provider. A request holds the app description, plan, relevant app files, and anything the user chooses to add. Web search runs only if your organisation allows it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are generated apps isolated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each app runs in a sandboxed frame without network access. It reads and writes data only through Polymai, limited to the lists and Microsoft 365 actions in its approved plan and to the user's own permissions. Outside libraries or map tiles load only if the builder allows them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who can see an app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A new app is private to its owners. Owners add people from the app's own gear, and SharePoint enforces every permission. In a channel, the channel's owners build and its members use the apps, in standard, private, and shared channels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a colleague take over an app and keep building?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For projects that support shared building, an owner can grant Add co-builder access. The colleague can open My projects → Shared with me, continue from the project code and conversation, and publish updates to the same app link."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if we remove Polymai?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The builder stops running. Apps you have published are separate SharePoint solutions, so they and their records stay in your tenant until you remove them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Polymai collect any data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The builder stores projects in your Microsoft 365 tenant. Signing in to download installers uses a separate polymai.com account and its email address. See our Privacy Notice for account data. Microsoft processes diagnostic data for Teams and SharePoint under its own terms."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-nav-header>
+      <div class="nav-shell">
+        <a class="wordmark" href="index.html#top" aria-label="Polymai home">
+          <span>Polymai</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Open navigation">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="navMenu" aria-label="Primary navigation">
+          <a href="index.html#workflow">How it works</a>
+          <a href="examples.html">Examples</a>
+          <a href="index.html#control-plane">What you get</a>
+          <a class="is-active" aria-current="page" href="microsoft-365.html">Microsoft 365</a>
+          <a href="account.html">Account</a>
+          <button class="theme-options" id="themeOptions" type="button" aria-label="Style theme">
+            <span class="theme-option-icon theme-current-icon theme-option-icon-bright" aria-hidden="true"></span>
+            <span class="theme-current-label">Light</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="m365-hero">
+        <div class="m365-hero-copy" data-reveal>
+          <p class="eyebrow">Polymai for Microsoft 365</p>
+          <h1>Internal apps, built in Teams.</h1>
+          <p>Build with Microsoft 365 Copilot and publish to SharePoint. Prefer Codex or Claude Code? Connect it to Teams from your Windows PC.</p>
+          <div class="m365-hero-actions">
+            <a class="button button-primary" href="account.html#teams-downloads">Get Polymai for Teams</a>
+            <a class="button button-secondary" href="#connect">Explore Polymai Connect</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="m365-showcase" aria-label="Polymai in Microsoft Teams">
+        <div class="m365-stage">
+          <figure class="m365-window" data-lightbox>
+            <div class="m365-window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/microsoft-365/builder-add-menu.jpg" width="1366" height="768" alt="The Polymai builder asking what to build, with the add menu open: image, file, 3D model, data from other apps, search the intranet, and skills.">
+            <figcaption class="visually-hidden">The Polymai builder with its add menu open.</figcaption>
+          </figure>
+          <div class="m365-float m365-float-a" aria-hidden="true"><span class="m365-float-dot"></span><strong>Runs in your tenant</strong><small>No Polymai server</small></div>
+          <div class="m365-float m365-float-b" aria-hidden="true"><span class="m365-float-dot"></span><strong>Saved in SharePoint</strong><small>Your retention and permissions</small></div>
+          <div class="m365-float m365-float-c" aria-hidden="true"><span class="m365-float-dot"></span><strong>Microsoft 365 Copilot</strong><small>Default AI for building</small></div>
+        </div>
+      </section>
+
+      <section class="section m365-steps-section" aria-label="How it works">
+        <ol class="m365-steps" data-reveal>
+          <li><span>01</span><strong>Describe</strong><p>A sentence, a sketch, a file or shared data.</p></li>
+          <li><span>02</span><strong>Build and preview</strong><p>Review the plan with your chosen AI and try the app in Teams.</p></li>
+          <li><span>03</span><strong>Publish</strong><p>Share a link or add it to a channel.</p></li>
+        </ol>
+      </section>
+
+      <section class="section m365-connect-section" id="connect" aria-labelledby="connect-heading">
+        <div class="m365-connect-copy">
+          <p class="eyebrow">Polymai Connect for Windows</p>
+          <h2 id="connect-heading">Build with Codex or Claude Code in Teams.</h2>
+          <p>Choose your local coding tool in Polymai and approve the connection on your PC. You can then describe changes and preview the result in Teams.</p>
+          <a class="button button-secondary" href="account.html#connect-package">Get Connect for Windows</a>
+        </div>
+        <figure class="m365-shot m365-connect-shot" data-lightbox>
+          <img src="assets/microsoft-365/connect-desktop.png" width="1036" height="768" loading="lazy" alt="Polymai Connect on Windows showing the connection status for ChatGPT / Codex and Claude Code.">
+          <figcaption class="visually-hidden">Polymai Connect on Windows</figcaption>
+        </figure>
+      </section>
+
+      <section class="section m365-privacy-section" id="privacy">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Privacy by Design</p>
+          <h2>Your apps and records live in SharePoint.</h2>
+        </div>
+        <div class="m365-privacy-band" data-reveal>
+          <div><strong>Your tenant</strong><span>Installed from your own app catalog. No Polymai server.</span></div>
+          <div><strong>Your data</strong><span>Apps and records stay in your SharePoint, with your permissions.</span></div>
+          <div><strong>Your AI</strong><span>Build requests go to Microsoft 365 Copilot by default, or to the provider you select through Connect.</span></div>
+        </div>
+        <p class="m365-note" data-reveal>Read the <a href="legal.html#microsoft-365-privacy">Microsoft 365 Privacy Notice</a> and <a href="legal.html#microsoft-365-terms">Terms of Use</a>.</p>
+      </section>
+
+      <section class="section m365-gallery-section" id="screens">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Product Screens</p>
+          <h2>From a sentence to a working app.</h2>
+        </div>
+        <div class="m365-gallery" data-reveal>
+          <figure class="m365-shot" data-lightbox>
+            <img src="assets/microsoft-365/app-project-portfolio.jpg" width="1270" height="555" loading="lazy" alt="A generated project portfolio app in Teams, with projects, owners, stages, dates, and next steps.">
+            <figcaption>Project portfolio</figcaption>
+          </figure>
+          <figure class="m365-shot" data-lightbox>
+            <img src="assets/microsoft-365/app-team-questions.jpg" width="1270" height="555" loading="lazy" alt="A generated team questionnaire in Teams with a choice question and a free-text question.">
+            <figcaption>Team questionnaire</figcaption>
+          </figure>
+          <figure class="m365-shot" data-lightbox>
+            <img src="assets/microsoft-365/builder-data-catalogue.jpg" width="1366" height="768" loading="lazy" alt="The data catalogue in the Polymai builder, showing shared lists the user has access to.">
+            <figcaption>Shared data catalogue</figcaption>
+          </figure>
+        </div>
+        <p class="m365-note" data-reveal>Sample data. Select an image to enlarge it.</p>
+      </section>
+
+      <section class="section m365-requirements-section" id="requirements">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Requirements</p>
+          <h2>Who needs a Microsoft 365 Copilot licence?</h2>
+        </div>
+        <div class="developer-requirements-table-shell" data-reveal>
+          <table class="developer-requirements-table">
+            <thead>
+              <tr>
+                <th scope="col">Requirement</th>
+                <th scope="col">What you need</th>
+                <th scope="col">Who</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Microsoft 365</th>
+                <td data-label="What you need">Teams and SharePoint Online.</td>
+                <td data-label="Who">Everyone.</td>
+              </tr>
+              <tr>
+                <th scope="row">Microsoft 365 Copilot</th>
+                <td data-label="What you need">A <a href="https://www.microsoft.com/en-us/copilot/pricing/business" target="_blank" rel="noopener noreferrer">paid Microsoft 365 Copilot licence</a>. Copilot Chat alone is not enough.</td>
+                <td data-label="Who">Each person building or using Copilot features. People using only non-AI features need access to the app but no Copilot licence.</td>
+              </tr>
+              <tr>
+                <th scope="row">Polymai Connect (optional)</th>
+                <td data-label="What you need">Windows x64 and a signed-in local installation of Codex or Claude Code.</td>
+                <td data-label="Who">Builders who choose Codex or Claude Code. Copilot works without Connect.</td>
+              </tr>
+              <tr>
+                <th scope="row">Administrator</th>
+                <td data-label="What you need">Approve Polymai's permissions once.</td>
+                <td data-label="Who">A Microsoft 365 or SharePoint admin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section answer-section m365-details-section" id="details">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Details for IT and Security</p>
+          <h2>The technical answers.</h2>
+          <p>Open a question for the details. The <a href="legal.html#microsoft-365-privacy">privacy notice</a> has the full picture.</p>
+        </div>
+        <div class="value-grid">
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>How is Polymai installed?</h3></summary>
+            <p id="install-teams">Polymai is a SharePoint Framework solution that appears as a Teams app. An administrator downloads the package from their Polymai account and deploys it through the organisation's SharePoint app catalog. People use it as a personal app or as a channel tab.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>Where are my app files and records stored?</h3></summary>
+            <p id="app-storage">In your tenant. Projects, app files, records, and uploaded documents are saved in SharePoint lists and libraries created for each app. Some features use a private Polymai folder in the user's OneDrive, and builder preferences stay in the browser.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>Which permissions does it use?</h3></summary>
+            <p id="app-permissions">Only delegated Microsoft Graph permissions, so Polymai can reach no more than the signed-in person. An administrator approves them once. Mail access is used to create drafts that people send themselves; Polymai never sends email. The full list is in the privacy notice.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>How is AI used?</h3></summary>
+            <p id="ai-providers">Requests go to Microsoft 365 Copilot through Microsoft Graph, under each user's own licence and your agreement with Microsoft. If someone chooses Codex or Claude Code instead, Polymai Connect passes the build request to that local tool and its configured provider. A request holds the app description, plan, relevant app files, and anything the user chooses to add. Web search runs only if your organisation allows it.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>How are generated apps isolated?</h3></summary>
+            <p id="app-isolation">Each app runs in a sandboxed frame without network access. It reads and writes data only through Polymai, limited to the lists and Microsoft 365 actions in its approved plan and to the user's own permissions. Outside libraries or map tiles load only if the builder allows them.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>Who can see an app?</h3></summary>
+            <p id="app-access">A new app is private to its owners. Owners add people from the app's own gear, and SharePoint enforces every permission. In a channel, the channel's owners build and its members use the apps, in standard, private, and shared channels.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>Can a colleague take over an app and keep building?</h3></summary>
+            <p id="co-builders">For projects that support shared building, an owner can grant <strong>Add co-builder</strong> access. The colleague can open <strong>My projects → Shared with me</strong>, continue from the project code and conversation, and publish updates to the same app link.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>What if we remove Polymai?</h3></summary>
+            <p id="remove-polymai">The builder stops running. Apps you have published are separate SharePoint solutions, so they and their records stay in your tenant until you remove them.</p>
+          </details>
+          <details class="value-card product-answer" name="details-questions">
+            <summary><h3>Does Polymai collect any data?</h3></summary>
+            <p id="account-data">The builder stores projects in your Microsoft 365 tenant. Signing in to download installers uses a separate polymai.com account and its email address. See our <a href="legal.html">Privacy Notice</a> for account data. Microsoft processes diagnostic data for Teams and SharePoint under its own terms.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section m365-help-section" id="support">
+        <div class="m365-help" data-reveal>
+          <div class="m365-help-card">
+            <p class="eyebrow">For Administrators</p>
+            <h2>Install Polymai in Teams and SharePoint</h2>
+            <ol>
+              <li>Sign in to <a href="account.html#teams-downloads">your Polymai account</a> and download the SharePoint package.</li>
+              <li>Open <a href="https://go.microsoft.com/fwlink/?linkid=2185077" target="_blank" rel="noopener noreferrer">More features in SharePoint admin center</a> and select <strong>Apps</strong>. Upload the package, enable it for your organisation and select Add to Teams.</li>
+              <li>Review the requests under <a href="https://go.microsoft.com/fwlink/?linkid=2185223" target="_blank" rel="noopener noreferrer">API access</a>. Once approved, open <a href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">Teams</a> and select <strong>Apps &rarr; From your organisation &rarr; Polymai</strong>.</li>
+            </ol>
+            <details class="m365-connect-guide">
+              <summary>Optional: set up Polymai Connect on Windows</summary>
+              <p>Microsoft 365 Copilot works on its own. For Codex or Claude Code, install and sign in to the local tool you want to use on your Windows x64 PC.</p>
+              <ol>
+                <li>Download <a href="account.html#connect-package">Connect for Windows</a> and extract the ZIP.</li>
+                <li>Open <strong>PolymaiConnect.exe</strong>. The executable in version 2.3.1 is unsigned and your organisation's software policy may block it.</li>
+                <li>In Polymai, open AI settings, select Codex or Claude Code and connect. Approve the connection in Polymai Connect.</li>
+              </ol>
+            </details>
+            <a class="button button-primary" href="account.html#teams-downloads">Get Polymai for Teams</a>
+          </div>
+          <div class="m365-help-card m365-help-support">
+            <p class="eyebrow">Support</p>
+            <h2>We're here to help.</h2>
+            <p><a href="mailto:info@polymai.com">info@polymai.com</a></p>
+            <p>Include your Polymai version and what happened. Never send passwords or keys.</p>
+          </div>
+        </div>
+        <p class="m365-trademark">Polymai is provided by CarbMind AB. Microsoft, Microsoft 365, Microsoft Teams, SharePoint, and Copilot are trademarks of the Microsoft group of companies. Polymai is not affiliated with or endorsed by Microsoft.</p>
+      </section>
+    </main>
+
+    <dialog class="m365-lightbox" aria-label="Enlarged screenshot">
+      <button class="m365-lightbox-close" type="button" aria-label="Close">&times;</button>
+      <img src="" alt="">
+      <p></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark" href="index.html#top" aria-label="Polymai home">
+          <span>Polymai</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="account.html">Account</a>
+          <a href="legal.html">Legal</a>
+          <a href="developers.html">Developers</a>
+          <a href="microsoft-365.html">Microsoft 365</a>
+        </nav>
+        <p>Plan. Build with any coder. Provision and improve.</p>
+      </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/infoCards.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/imageLightbox.js"></script>
+  </body>
+</html>
