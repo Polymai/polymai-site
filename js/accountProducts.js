@@ -27,7 +27,10 @@
           <a id="tab-vscode" href="account-vscode.html"><svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></svg>VS Code extension</a>
         </nav>
         <details class="account-menu" id="accountMenu">
-          <summary aria-label="Account menu" title="Account menu"><span class="account-menu-icon" aria-hidden="true"></span></summary>
+          <summary aria-label="Account menu" title="Account menu">
+            <span class="account-menu-mark" aria-hidden="true"></span>
+            <span class="account-menu-label">Menu</span>
+          </summary>
           <div class="account-menu-popover">
             <div class="account-menu-identity">
               <strong id="accountEmail"></strong>

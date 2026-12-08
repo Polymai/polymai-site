@@ -52,14 +52,17 @@
   line-height: 1;
 }
 
+.wordmark::before, .account-menu-mark {
+  background: currentColor;
+  -webkit-mask: url("../assets/favicon.svg") center / contain no-repeat;
+  mask: url("../assets/favicon.svg") center / contain no-repeat;
+}
+
 .wordmark::before {
   content: "";
   width: 28px;
   height: 28px;
   flex: 0 0 28px;
-  background: currentColor;
-  -webkit-mask: url("../assets/favicon.svg") center / contain no-repeat;
-  mask: url("../assets/favicon.svg") center / contain no-repeat;
 }
 
 :root[data-theme="crazy"] .wordmark {
@@ -67,7 +70,7 @@
   text-shadow: 0 0 14px rgba(13, 255, 242, 0.74), 0 0 28px rgba(255, 0, 214, 0.55);
 }
 
-:root[data-theme="crazy"] .wordmark::before {
+:root[data-theme="crazy"] .wordmark::before, :root[data-theme="crazy"] .account-menu-mark {
   background: linear-gradient(135deg, #0dfff2, #f7ff00 42%, #ff00d6 72%, #ff145f);
   filter: drop-shadow(0 0 10px rgba(13, 255, 242, 0.8));
 }
@@ -4635,53 +4638,49 @@
 #loadMoreApps[hidden] { display: none; }
 .account-menu { position: relative; flex: 0 0 auto; z-index: 6; }
 .account-menu summary {
-  display: grid; place-items: center; width: 44px; height: 44px;
+  display: grid; place-content: center; justify-items: center; gap: 3px; width: 44px; height: 44px;
   cursor: pointer; list-style: none; border-radius: 10px; color: var(--ink);
 }
 .account-menu summary::-webkit-details-marker { display: none; }
 .account-menu summary:hover, .account-menu[open] summary,
 .account-menu.is-current summary { background: var(--surface-strong); }
-.account-menu-icon, .account-menu-icon::before, .account-menu-icon::after {
-  width: 21px; height: 2px; border-radius: 2px; background: currentColor;
+.account-menu-mark {
+  width: 23px; height: 23px;
+  transition: transform 230ms cubic-bezier(.2,.8,.2,1);
 }
-.account-menu-icon { position: relative; transition: background-color 160ms ease; }
-.account-menu-icon::before, .account-menu-icon::after { content: ""; position: absolute; left: 0; }
-.account-menu-icon::before { top: -6px; }
-.account-menu-icon::after { top: 6px; }
-.account-menu-icon::before, .account-menu-icon::after {
-  transition: transform 180ms ease;
-}
-.account-menu[open] .account-menu-icon { background-color: transparent; }
-.account-menu[open] .account-menu-icon::before { transform: translateY(6px) rotate(45deg); }
-.account-menu[open] .account-menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+.account-menu[open] .account-menu-mark { transform: rotate(45deg) scale(.86); }
+.account-menu-label { font-size: 5pt; line-height: 1; font-weight: 650; letter-spacing: .04em; }
 .account-menu[open] .account-menu-popover { animation: account-menu-in 160ms ease-out; }
 @keyframes account-menu-in {
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .account-menu .account-menu-icon, .account-menu-icon::before, .account-menu-icon::after { transition: none; }
+  .account-menu-mark { transition: none; }
   .account-menu[open] .account-menu-popover { animation: none; }
 }
 .account-menu-popover {
   position: absolute; top: calc(100% + 6px); right: 0;
   width: min(250px, calc(100vw - 28px)); padding: 6px; border: 1px solid var(--line);
   border-radius: 12px; background: var(--surface); box-shadow: 0 10px 32px rgb(0 0 0 / 12%);
-  max-height: 65vh; overflow-y: auto;
+  max-height: 65vh; overflow-y: auto; font-size: .8125rem; line-height: 1.4;
 }
 .account-menu-identity {
-  display: grid; gap: 3px; padding: 10px 12px 12px; margin-bottom: 4px;
-  border-bottom: 1px solid var(--line); overflow-wrap: anywhere; color: var(--ink-soft); font-size: .82rem;
+  display: grid; gap: 2px; padding: 8px 10px 9px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line); overflow-wrap: anywhere; color: var(--ink-soft); font-size: .75rem;
 }
-.account-menu-identity strong { color: var(--ink); font-size: .92rem; font-weight: 600; }
+.account-menu-identity strong { color: var(--ink); font-size: .8125rem; font-weight: 600; }
 .account-menu-popover :is(a,button) {
-  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 12px;
+  display: flex; align-items: center; width: 100%; min-height: 32px; padding: 5px 10px;
   border: 0; border-radius: 7px; background: transparent; color: var(--ink);
   cursor: pointer; text-decoration: none; text-align: left; font: inherit;
 }
 .account-menu-popover :is(a,button):hover, .account-menu-popover [aria-current="page"] { background: var(--surface-strong); }
 .account-menu :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
 .account-menu-popover nav { padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+@media (pointer: coarse) {
+  .account-menu-popover :is(a,button) { min-height: 40px; }
+}
 .account-main .account-hero { padding-top: 20px; }
 #vs-code .account-panel > .button { justify-self: start; }
 .account-icon {
