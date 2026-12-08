@@ -4190,45 +4190,49 @@
 .contact-intro h1 {
   max-width: none;
   margin-bottom: 14px;
-  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
   font-weight: 600;
   line-height: 1.1;
 }
-.contact-intro p { max-width: 39ch; color: var(--ink-soft); }
+.contact-intro p { max-width: 45ch; font-size: .875rem; color: var(--ink-soft); }
 .contact-link { display: inline-flex; gap: .45em; align-items: center; padding: .3em .65em; border-radius: .45em; background: var(--surface-strong); color: var(--accent-strong); text-decoration: none; font-size: .9em; font-weight: 500; }
 .contact-link::after { content: "→"; }
 .contact-link:hover, .contact-link:focus-visible { background: var(--surface); box-shadow: inset 0 0 0 1px currentColor; }
-.contact-form { display: grid; gap: 18px; }
-.contact-form > .field { gap: 6px; margin: 0; font-size: .9rem; font-weight: 500; }
-.contact-form :is(input, select, textarea) { font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
-.contact-form .field-hint, .contact-form .form-status { margin: 0; color: var(--ink-soft); font-size: .875rem; font-weight: 400; line-height: 1.5; }
+.contact-form { display: grid; gap: 14px; }
+.contact-form > .field { gap: 4px; margin: 0; font-size: .8125rem; font-weight: 500; }
+.contact-form :is(input, select, textarea) { font-family: inherit; font-size: .8125rem; font-weight: 400; line-height: 1.45; }
+.contact-form .field-hint, .contact-form .form-status { margin: 0; color: var(--ink-soft); font-size: .75rem; font-weight: 400; line-height: 1.5; }
 .contact-form .field input[name="answer"] { max-width: 7rem; }
-.contact-form .button { justify-self: start; font-size: .95rem; font-weight: 600; }
+.contact-form .button { justify-self: start; font-size: .8125rem; font-weight: 600; }
 .contact-form .form-status:empty { display: none; }
-#contactHistory details { padding: 1rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.account-messages { font-size: .8125rem; }
+.account-messages .button { font-size: .75rem; }
+.account-messages #case-heading { font-size: 1.0625rem; }
+.case-page .account-hero-panel h1 { font-size: 1.25rem; }
+#contactHistory details { padding: .75rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 #contactHistory summary { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: baseline; gap: .25rem .7rem; cursor: pointer; font-weight: 500; }
 #contactHistory summary::-webkit-details-marker { display: none; }
 #contactHistory summary::after { content: "+"; grid-area: 1 / 3; color: var(--accent-strong); }
 #contactHistory details[open] summary::after { content: "−"; }
 .case-excerpt { grid-column: 1 / -1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; color: var(--ink-soft); }
 #contactHistory details[open] .case-excerpt { display: none; }
-#contactHistory time, #contactHistory small { font-size: .85rem; color: var(--ink-soft); }
+#contactHistory time, #contactHistory small { font-size: .71875rem; color: var(--ink-soft); }
 #contactHistory time { margin-inline-start: .5rem; }
 #contactHistory small { display: block; margin-top: 1rem; }
 #contactHistory p { white-space: pre-wrap; margin: .5rem 0 0; }
 #contactHistoryStatus:empty { display: none; }
-.case-thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; max-width: 54rem; margin: 1.5rem auto .5rem; }
+.case-thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-width: 48rem; margin: 1rem auto .5rem; }
 .case-thread button { justify-self: start; }
-.case-replies { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.case-replies { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .case-replies:empty { display: none; }
-.case-bubble { width: fit-content; max-width: min(85%, 64ch); min-width: 0; padding: .75rem 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.case-bubble { width: fit-content; max-width: min(85%, 64ch); min-width: 0; padding: .5rem .75rem; color: var(--ink); overflow-wrap: anywhere; }
 .case-bubble.from-customer { justify-self: end; background: var(--accent-soft); border-radius: 1rem 1rem .25rem 1rem; }
 .case-bubble.from-support { justify-self: start; background: var(--surface-strong); border-radius: 1rem 1rem 1rem .25rem; }
-.case-bubble-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-size: .82rem; color: var(--ink-soft); }
+.case-bubble-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; font-size: .71875rem; color: var(--ink-soft); }
 .case-bubble-meta strong { color: var(--ink); }
 #contactHistory .case-bubble time { margin: 0; font-size: inherit; }
-#contactHistory .case-bubble small { margin-top: .5rem; font-size: .78rem; }
-#contactHistory .case-bubble p { margin: .25rem 0 0; line-height: 1.5; }
+#contactHistory .case-bubble small { margin-top: .3rem; font-size: .71875rem; }
+#contactHistory .case-bubble p { margin: .2rem 0 0; font-size: .8125rem; line-height: 1.45; }
 .case-thread form, .case-thread label { display: grid; gap: .5rem; }
 .case-thread textarea { width: 100%; min-width: 0; padding: .7rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; resize: vertical; }
 .case-thread [hidden], .case-thread p:empty { display: none; }
@@ -4237,7 +4241,7 @@
 .account-messages #caseComposer { max-width: 44rem; margin-block: 1rem 2rem; }
 .account-messages #contactStatus:empty { display: none; }
 .account-messages #contactHistory:has(details) { margin-top: 1rem; }
-.case-reply-address { color: var(--ink-soft); font-size: .9rem; }
+.case-reply-address { color: var(--ink-soft); font-size: .8125rem; }
 .case-reply-address summary { width: fit-content; cursor: pointer; }
 .case-reply-address .field { margin-top: .5rem; font-weight: 500; }
 .contact-form .form-status.is-error { color: var(--ink); }
@@ -4721,7 +4725,7 @@
   .account-product-tabs a { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 940px) {
-  .field :is(input, select, textarea), .contact-form :is(input, select, textarea) {
+  .field :is(input, select, textarea), .contact-form :is(input, select, textarea), .case-thread textarea {
     font-size: max(16px, 1rem);
   }
 }
