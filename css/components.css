@@ -4638,7 +4638,7 @@
 #loadMoreApps[hidden] { display: none; }
 .account-menu { position: relative; flex: 0 0 auto; z-index: 6; }
 .account-menu summary {
-  display: grid; place-content: center; justify-items: center; gap: 3px; width: 44px; height: 44px;
+  display: grid; place-items: center; width: 44px; height: 44px;
   cursor: pointer; list-style: none; border-radius: 10px; color: var(--ink);
 }
 .account-menu summary::-webkit-details-marker { display: none; }
@@ -4649,7 +4649,6 @@
   transition: transform 230ms cubic-bezier(.2,.8,.2,1);
 }
 .account-menu[open] .account-menu-mark { transform: rotate(45deg) scale(.86); }
-.account-menu-label { font-size: 5pt; line-height: 1; font-weight: 650; letter-spacing: .04em; }
 .account-menu[open] .account-menu-popover { animation: account-menu-in 160ms ease-out; }
 @keyframes account-menu-in {
   from { opacity: 0; transform: translateY(-5px); }

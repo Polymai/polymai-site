@@ -29,7 +29,6 @@
         <details class="account-menu" id="accountMenu">
           <summary aria-label="Account menu" title="Account menu">
             <span class="account-menu-mark" aria-hidden="true"></span>
-            <span class="account-menu-label">Menu</span>
           </summary>
           <div class="account-menu-popover">
             <div class="account-menu-identity">
