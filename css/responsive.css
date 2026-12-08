@@ -125,14 +125,6 @@
     grid-template-columns: 1fr;
   }
 
-  .account-identity {
-    justify-items: start;
-  }
-
-  .account-identity span,
-  .account-identity strong {
-    text-align: left;
-  }
 
   .gallery-section > * {
     width: var(--container);

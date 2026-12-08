@@ -3395,7 +3395,7 @@
   width: var(--container);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, auto);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   padding: 24px;
@@ -3426,41 +3426,6 @@
   margin-bottom: 0;
 }
 
-.account-identity {
-  display: grid;
-  justify-items: end;
-  align-content: start;
-  gap: 6px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-strong);
-  padding: 14px 16px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.account-identity-label {
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.account-identity span,
-.account-identity strong {
-  overflow-wrap: anywhere;
-  text-align: right;
-}
-
-.account-identity strong {
-  color: var(--ink);
-  font-size: 0.96rem;
-}
-
-.account-identity .button {
-  margin-top: 6px;
-}
 
 .account-status {
   display: inline-flex;
@@ -4619,12 +4584,16 @@
   gap: 12px 24px;
 }
 .account-product-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: var(--container);
   margin: 20px auto 0;
 }
 .account-product-tabs {
   display: inline-grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 4px;
   gap: 4px;
   max-width: 100%;
@@ -4632,7 +4601,9 @@
   border-radius: 12px;
   background: var(--surface-strong);
 }
-.account-product-tabs button {
+.account-product-tabs a {
+  text-decoration: none;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4647,23 +4618,55 @@
   font: inherit;
   font-weight: 650;
 }
-.account-product-tabs button:hover {
+.account-product-tabs a:hover {
   background: var(--surface);
 }
-.account-product-tabs button[aria-selected="true"] {
+.account-product-tabs a[aria-current="page"] {
   background: var(--ink);
   color: var(--surface);
 }
-.account-product-tabs button:focus-visible {
+.account-product-tabs a:focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
+.account-menu { position: relative; flex: 0 0 auto; z-index: 6; }
+.account-menu summary {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  cursor: pointer; list-style: none; border-radius: 10px; color: var(--ink);
+}
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu summary:hover, .account-menu[open] summary,
+.account-menu.is-current summary { background: var(--surface-strong); }
+.account-menu-icon, .account-menu-icon::before, .account-menu-icon::after {
+  width: 21px; height: 2px; border-radius: 2px; background: currentColor;
+}
+.account-menu-icon { position: relative; }
+.account-menu-icon::before, .account-menu-icon::after { content: ""; position: absolute; left: 0; }
+.account-menu-icon::before { top: -6px; }
+.account-menu-icon::after { top: 6px; }
+.account-menu-popover {
+  position: absolute; top: calc(100% + 6px); right: 0;
+  width: min(250px, calc(100vw - 28px)); padding: 6px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--surface); box-shadow: 0 10px 32px rgb(0 0 0 / 12%);
+}
+.account-menu-identity {
+  display: grid; gap: 3px; padding: 10px 12px 12px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line); overflow-wrap: anywhere; color: var(--ink-soft); font-size: .82rem;
+}
+.account-menu-identity strong { color: var(--ink); font-size: .92rem; font-weight: 600; }
+.account-menu-popover :is(a,button) {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 12px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--ink);
+  cursor: pointer; text-decoration: none; text-align: left; font: inherit;
+}
+.account-menu-popover :is(a,button):hover, .account-menu-popover [aria-current="page"] { background: var(--surface-strong); }
+.account-menu :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
 .account-icon {
   width: 1.1em;
   height: 1.1em;
   flex: none;
 }
-.account-grid-section[role="tabpanel"] {
+.account-main .account-grid-section {
   padding-top: 12px;
 }
 .account-grid-section[hidden] {
@@ -4671,7 +4674,7 @@
 }
 @media (max-width: 520px) {
   .account-product-tabs { display: grid; }
-  .account-product-tabs button { padding-inline: 6px; gap: 7px; font-size: 0.875rem; }
+  .account-product-tabs a { padding-inline: 6px; gap: 7px; font-size: 0.875rem; }
 }
 .account-product-heading {
   justify-content: space-between;
