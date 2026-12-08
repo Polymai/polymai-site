@@ -64,10 +64,6 @@ html {
   scroll-behavior: smooth;
 }
 
-@media screen {
-  html { font-size: 93.75%; }
-}
-
 body {
   margin: 0;
   min-width: 320px;
