@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Account | Polymai</title>
+    <title>Your Polymai account | Polymai</title>
     <meta name="description" content="Download Polymai for Microsoft 365 and manage your Polymai for VS Code subscription and optional connection tokens.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Polymai">
@@ -18,11 +18,11 @@
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/components.css?v=account-settings">
+    <link rel="stylesheet" href="css/components.css?v=account-pages">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
-  <body>
+  <body data-account-page="account.html">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-nav-header>
@@ -52,61 +52,17 @@
     </header>
 
     <main id="main" class="account-main">
+      <div data-account-navigation></div>
       <section class="section account-hero">
         <div class="account-hero-panel">
           <div class="account-hero-intro">
             <p class="eyebrow">Account</p>
-            <h1>Your Polymai account.</h1>
-            <nav class="account-actions" aria-label="Account shortcuts" data-account-shortcuts>
-              <a class="button button-secondary" href="#my-apps">My apps</a>
-              <a class="button button-secondary" href="#connection-tokens">VS Code connection keys</a>
-            </nav>
+            <h1 id="accountPageTitle">Your Polymai account</h1>
             <p class="account-status form-status" id="accountStatus" role="status" aria-live="polite">
               <span class="account-status-dot" aria-hidden="true"></span>
               <span class="account-status-text">Loading account...</span>
             </p>
           </div>
-        </div>
-      </section>
-
-      <div class="account-product-switch">
-        <nav class="account-product-tabs" aria-label="Products">
-          <a id="tab-m365" href="#teams-downloads"><svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>Microsoft 365</a>
-          <a id="tab-vscode" href="#vs-code"><svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></svg>VS Code extension</a>
-        </nav>
-        <details class="account-menu" id="accountMenu">
-          <summary aria-label="Account menu" title="Account menu"><span class="account-menu-icon" aria-hidden="true"></span></summary>
-          <div class="account-menu-popover">
-            <div class="account-menu-identity">
-              <strong id="accountEmail"></strong>
-              <span id="workspaceName"></span>
-              <span>Workspace members &middot; <span id="memberCount"></span></span>
-            </div>
-            <a href="#messages">Messages</a>
-            <a href="#my-apps">My apps</a>
-            <a href="#connection-tokens">VS Code connection keys</a>
-            <a href="#plan-usage">Plan and usage</a>
-            <button type="button" id="refreshAccountButton">Refresh account</button>
-            <button type="button" id="signOutButton">Sign out</button>
-          </div>
-        </details>
-      </div>
-
-      <section class="section account-grid-section" id="messages" aria-labelledby="case-heading" tabindex="0" hidden>
-        <div class="account-grid">
-          <article class="account-panel account-wide-panel account-messages">
-            <div class="account-panel-head case-header">
-              <h2 id="case-heading">Your cases</h2>
-              <button class="button button-primary" type="button" id="newCase" aria-expanded="false" aria-controls="caseComposer">New case</button>
-            </div>
-            <div id="caseComposer" hidden>
-              <form class="contact-form" id="contactForm" method="post"></form>
-            </div>
-            <p class="form-status" role="status" id="contactStatus"></p>
-            <div id="contactHistory"></div>
-            <p class="account-muted" id="contactHistoryStatus" role="status">Loading your cases?</p>
-            <button class="button button-secondary" type="button" id="moreContactHistory" hidden>Show more</button>
-          </article>
         </div>
       </section>
 
@@ -169,99 +125,6 @@
         </div>
       </section>
 
-      <section class="section account-grid-section" id="vs-code" aria-labelledby="tab-vscode" tabindex="0" hidden>
-        <div class="account-grid">
-          <header class="account-wide-panel account-product-heading">
-            <h2 id="vs-code-title">Polymai for VS Code</h2>
-            <a class="button button-secondary" href="https://marketplace.visualstudio.com/items?itemName=Polymai.polymai" target="_blank" rel="noreferrer">Get the VS Code extension <svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6L10 14m-1-9H4v15h15v-5"/></svg></a>
-          </header>
-          <article class="account-panel account-plan-panel account-wide-panel" id="plan-usage" tabindex="-1">
-            <div class="account-panel-head">
-              <div>
-                <p class="eyebrow">Current package</p>
-                <h3 id="planName">Free</h3>
-              </div>
-              <div class="account-plan-badges">
-                <span class="account-pill" id="subscriptionStatus">free</span>
-                <span class="account-pill account-pill--muted" title="External services use accounts you control">Provider accounts</span>
-              </div>
-            </div>
-            <div class="quota-meter" aria-label="App registration allowance">
-              <div class="quota-meter-bar"><span id="quotaProgress"></span></div>
-              <p><strong id="quotaUsed">0</strong> of <strong id="quotaLimit">—</strong> new apps registered this period. <strong id="quotaRemaining">—</strong> remaining.</p>
-              <p>Period renews <span id="periodEnd">-</span>.</p>
-            </div>
-            <p class="account-plan-note" id="planAvailabilityNote">Free is the only package you can start today. Pro and Studio are planned.</p>
-            <div class="account-plan-meta">
-              <div>
-                <span>Total apps</span>
-                <strong id="totalApps">&mdash;</strong>
-              </div>
-            </div>
-            <div class="account-actions">
-              <a class="button button-primary" href="pricing.html">View packages</a>
-              <button class="button button-secondary" type="button" id="billingPortalButton" hidden>Manage billing</button>
-            </div>
-          </article>
-
-          <article class="account-panel account-wide-panel" id="connection-tokens" tabindex="-1">
-            <div class="account-panel-head">
-              <div>
-                <h3>VS Code connection keys</h3>
-              </div>
-              <button class="button button-secondary" type="button" id="refreshPluginTokensButton">Refresh tokens</button>
-            </div>
-            <p class="account-muted">You can plan and build without a Polymai account. To register new apps here, create a token for the installation you want to connect. In the extension, open Settings &rarr; Account, paste the token and select Connect account.</p>
-            <div class="account-token-form">
-              <label class="field" for="pluginTokenName">
-                <span>Token name</span>
-                <input id="pluginTokenName" type="text" maxlength="80" value="My VS Code">
-              </label>
-              <button class="button button-primary" type="button" id="createPluginTokenButton">Create connection token</button>
-            </div>
-            <div class="account-token-created" id="createdPluginTokenPanel" hidden>
-              <div>
-                <strong>Copy this token now.</strong>
-                <span>It is only shown once.</span>
-              </div>
-              <div class="account-token-copy-row">
-                <input id="createdPluginToken" type="text" readonly>
-                <button class="button button-secondary" type="button" id="copyPluginTokenButton">Copy</button>
-              </div>
-            </div>
-            <div class="account-list" id="pluginTokensList">
-              <div class="account-empty">Loading extension tokens...</div>
-            </div>
-          </article>
-
-          <article class="account-panel account-wide-panel" id="my-apps" tabindex="-1">
-            <div class="account-panel-head">
-              <div>
-                <h3>My apps</h3>
-              </div>
-            </div>
-            <p class="account-muted">Apps registered by VS Code for <strong id="appsAccountEmail">this account</strong>. You can check the connected email in the extension under Settings &rarr; Account.</p>
-            <div class="account-list" id="appsList">
-              <div class="account-empty">Loading apps...</div>
-            </div>
-            <p id="appsStatus" role="status"></p>
-            <button type="button" class="button button-secondary" id="loadMoreApps" hidden>Show more apps</button>
-          </article>
-
-          <article class="account-panel account-wide-panel" id="billingPanel" hidden>
-            <div class="account-panel-head">
-              <div>
-                <p class="eyebrow">Billing</p>
-                <h3>Receipts and invoices</h3>
-              </div>
-              <button class="button button-secondary" type="button" id="refreshInvoicesButton">Refresh receipts</button>
-            </div>
-            <div class="account-list" id="invoiceList">
-              <div class="account-empty">Loading receipts...</div>
-            </div>
-          </article>
-        </div>
-      </section>
     </main>
 
     <div class="account-loading-overlay" id="accountLoadingOverlay" hidden aria-hidden="true">
@@ -303,14 +166,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
+    <script src="js/auth.js?v=account-pages"></script>
     <script src="js/navigation.js?v=account-cases"></script>
     <script src="js/releaseDownloads.js?v=1.0.222"></script>
     <script src="js/imageLightbox.js"></script>
-    <script src="js/accountProducts.js?v=account-settings"></script>
-    <script src="js/account.js?v=account-settings"></script>
-    <script src="js/sentMessages.js?v=account-cases"></script>
-    <script src="js/contact.js?v=account-cases"></script>
+    <script src="js/accountProducts.js?v=account-pages"></script>
+    <script src="js/account.js?v=account-pages"></script>
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>
   </body>

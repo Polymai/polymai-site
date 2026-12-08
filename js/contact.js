@@ -82,10 +82,9 @@
   const sessionReady = window.Polymai.auth.getSession({ allowGuest: true }).then(session => {
     if (session?.user) {
       if (!accountPanel && !message.value) {
-        const url = new URL("account.html", location.href);
+        const url = new URL("sent-messages.html", location.href);
         url.searchParams.set("compose", "1");
         if (topic.value) url.searchParams.set("topic", topic.value);
-        url.hash = "messages";
         location.replace(url.href);
         return;
       }
@@ -157,7 +156,7 @@
         accountPanel.dispatchEvent(new Event("case-sent"));
       } else if (result.saved) {
         const history = document.createElement("a");
-        history.href = "account.html#messages";
+        history.href = "sent-messages.html";
         history.className = "contact-link";
         history.textContent = "View in your account";
         status.append(" ", history);

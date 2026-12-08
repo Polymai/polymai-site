@@ -14,12 +14,9 @@
     }
     const signIn = () => {
       qs("contactHistory").replaceChildren();
-      location.replace("login.html");
+      root.auth.requireSignIn();
     };
     if (!session) { signIn(); return; }
-    root.auth.getClient().auth.onAuthStateChange((_event, current) => {
-      if (current?.user?.id !== session.user.id) signIn();
-    });
     const historyList = qs("contactHistory");
     const panel = qs("messages");
     const more = qs("moreContactHistory");
@@ -66,14 +63,7 @@
     }
     more.addEventListener("click", () => loadMessages(retryFirstPage));
     panel.addEventListener("case-sent", () => loadMessages(true));
-    if (panel.hidden) {
-      const observer = new MutationObserver(() => {
-        if (panel.hidden) return;
-        observer.disconnect();
-        loadMessages(true);
-      });
-      observer.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
-    } else await loadMessages(true);
+    await loadMessages(true);
   }
   init();
 })();

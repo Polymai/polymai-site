@@ -55,6 +55,44 @@
     return session && session.access_token ? session.access_token : "";
   }
 
+  const accountDestinations = ["account.html", "account-vscode.html", "account-apps.html", "account-keys.html", "account-plan.html", "sent-messages.html"];
+  const returnKey = "polymai.account.signInReturn";
+
+  function accountDestination(value) {
+    if (!value) return "";
+    let url;
+    try { url = new URL(value, location.href); } catch { return ""; }
+    const filename = url.pathname.split("/").pop();
+    if (url.origin !== location.origin || !accountDestinations.includes(filename)) return "";
+    const destination = new URL(filename, location.href);
+    if (filename === "sent-messages.html") {
+      for (const key of ["topic", "compose"]) {
+        if (url.searchParams.has(key)) destination.searchParams.set(key, url.searchParams.get(key));
+      }
+    }
+    if (/^#[\w-]+$/.test(url.hash)) destination.hash = url.hash;
+    return filename + destination.search + destination.hash;
+  }
+
+  function requireSignIn() {
+    const login = new URL(pageUrl("login.html"));
+    const next = accountDestination(location.href);
+    if (next) login.searchParams.set("next", next);
+    location.replace(login.href);
+  }
+
+  function resumeAccountPage() {
+    try {
+      const pending = JSON.parse(localStorage.getItem(returnKey));
+      localStorage.removeItem(returnKey);
+      if (!pending || Date.now() > pending.expires) return false;
+      const next = accountDestination(pending.page);
+      if (!next || next === "account.html") return false;
+      location.replace(pageUrl(next));
+      return true;
+    } catch { return false; }
+  }
+
   async function signInWithEmail(email) {
     const auth = getClient();
     const { error } = await auth.auth.signInWithOtp({
@@ -65,6 +103,11 @@
       },
     });
     if (error) throw error;
+    const next = accountDestination(new URLSearchParams(location.search).get("next"));
+    try {
+      if (next) localStorage.setItem(returnKey, JSON.stringify({ page: next, expires: Date.now() + 3600000 }));
+      else localStorage.removeItem(returnKey);
+    } catch { /* The email link still opens the account. */ }
   }
 
   async function signOut() {
@@ -83,6 +126,9 @@
   }
 
   root.auth = {
+    accountDestination,
+    requireSignIn,
+    resumeAccountPage,
     callAction,
     getAccessToken,
     getClient,

@@ -21,7 +21,8 @@
   async function redirectToAccount(message) {
     setStatus(message || "Opening your account...", "success");
     window.setTimeout(() => {
-      window.location.href = root.auth.pageUrl("account.html");
+      const next = root.auth.accountDestination(new URLSearchParams(location.search).get("next"));
+      window.location.href = root.auth.pageUrl(next || "account.html");
     }, 350);
   }
 

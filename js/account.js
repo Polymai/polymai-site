@@ -250,6 +250,7 @@
     setText("quotaUsed", used);
     setText("quotaLimit", limit);
     setText("quotaRemaining", Number(entitlement.apps_remaining || 0));
+    setText("totalApps", stats.totalApps ?? "—");
     setText("periodEnd", formatDate(entitlement.period_end));
     setText("memberCount", Array.isArray(stats.members) ? stats.members.length : 1);
 
@@ -271,12 +272,12 @@
     try {
       const summary = await root.auth.callAction("account.summary", {}, { timeoutMs: 18000 });
       renderSummary(summary);
-      const appsLoaded = await loadApps(true);
+      const appsLoaded = !qs("appsList") || await loadApps(true);
       if (appsLoaded) setStatus("Account is up to date.", "success");
       else setStatus("Account loaded. Check My apps to retry loading your list.", "warning");
     } catch (error) {
       if (/sign in/i.test(String(error && error.message || error))) {
-        window.location.href = root.auth.pageUrl("login.html");
+        root.auth.requireSignIn();
         return;
       }
       setStatus(error instanceof Error ? error.message : "Could not load the account yet.", "error");
@@ -295,7 +296,7 @@
       if (message) setStatus("Extension tokens refreshed.", "success");
     } catch (error) {
       if (/sign in/i.test(String(error && error.message || error))) {
-        window.location.href = root.auth.pageUrl("login.html");
+        root.auth.requireSignIn();
         return;
       }
       if (list) list.innerHTML = '<div class="account-empty">Could not load extension tokens yet.</div>';
@@ -394,19 +395,27 @@
   }
 
   async function initAccount() {
+    if (!qs("accountMenu")) return;
     try {
       const session = await root.auth.getSession();
       if (!session) {
-        window.location.href = root.auth.pageUrl("login.html");
+        root.auth.requireSignIn();
         return;
       }
+      root.auth.getClient().auth.onAuthStateChange((_event, current) => {
+        if (current?.user?.id !== session.user.id) {
+          document.getElementById("main").replaceChildren();
+          root.auth.requireSignIn();
+        }
+      });
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Auth is not ready yet.", "error");
       return;
     }
 
-    root.releaseDownloads.init();
-    qs("loadMoreApps").addEventListener("click", async () => {
+    if (document.body.dataset.accountPage === "account.html" && root.auth.resumeAccountPage()) return;
+    root.releaseDownloads?.init();
+    qs("loadMoreApps")?.addEventListener("click", async () => {
       const loaded = await loadApps();
       if (loaded && qs("accountStatus").classList.contains("is-warning")) {
         setStatus("Registered apps refreshed.", "success");
@@ -417,7 +426,7 @@
     const refresh = qs("refreshInvoicesButton");
     if (refresh) refresh.addEventListener("click", refreshInvoices);
     const reload = qs("refreshAccountButton");
-    if (reload) reload.addEventListener("click", () => loadSummary("Refreshing account..."));
+    if (reload) reload.addEventListener("click", () => window.location.reload());
     const refreshTokens = qs("refreshPluginTokensButton");
     if (refreshTokens) refreshTokens.addEventListener("click", () => loadPluginTokens("Refreshing extension tokens..."));
     const createToken = qs("createPluginTokenButton");
@@ -441,7 +450,7 @@
 
     const params = new URLSearchParams(window.location.search);
     await loadSummary(params.get("checkout") === "success" ? "Checkout completed. Syncing account..." : "");
-    await loadPluginTokens("");
+    if (qs("pluginTokensList")) await loadPluginTokens("");
   }
 
   document.addEventListener("DOMContentLoaded", initAccount);
