@@ -445,10 +445,14 @@
   .recorded-titlebar { padding-inline: 8px; font-size: .75rem; }
   .tour-card { padding: 8px; border-radius: 13px; }
   .tour-card figcaption { padding-bottom: 7px; }
+  .home-product-backdrop { overflow: clip; }
+  .home-product-backdrop + .demo-hero { border-top: 0; }
   .recorded-workspace {
     --pin-top: var(--header-height);
     --step-distance: clamp(130px, 26svh, 225px);
-    background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper) 78%, transparent) 160px);
+    --workspace-tint: color-mix(in srgb, var(--paper) 78%, transparent);
+    background-image: linear-gradient(to bottom, transparent, var(--workspace-tint) 160px,
+      var(--workspace-tint) calc(100% - 180px), var(--surface-strong));
   }
   .tour-ready .recorded-composition {
     width: 100%; padding: 0; height: calc(100svh - var(--pin-top)); overflow: clip;

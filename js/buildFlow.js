@@ -60,9 +60,11 @@
       landingCover.setAttribute("y", String(-31 - 200 * (1 - landed)));
       const level = index === 0 ? 0 : index - 1 + landed;
       const hoverHeight = mobile.matches ? 24 : 62;
+      const slideDistance = mobile.matches ? 44 : 520;
       layers.slice(0, index + 1).forEach((layer, i) => {
         const incoming = i === index && !waitingForEntry;
-        const x = incoming ? -520 * (1 - slide) ** 2 : 0;
+        const x = incoming ? -slideDistance * (1 - slide) ** 2 : 0;
+        layer.style.opacity = mobile.matches && incoming ? Math.min(1, entry / 0.18) : 1;
         const y = 157 + level * 14 - i * 31 - (incoming ? hoverHeight * (1 - landed) : 0);
         layer.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       });
@@ -171,7 +173,7 @@
         cancelAnimationFrame(playback);
         playback = 0;
       }
-      svg.setAttribute("viewBox", mobile.matches ? "30 16 460 451" : desktopViewBox);
+      svg.setAttribute("viewBox", mobile.matches ? "0 16 520 451" : desktopViewBox);
       const header = document.querySelector("[data-nav-header]");
       const available = window.innerHeight - (header?.offsetHeight || 0);
       story.classList.toggle("is-pinned", spread.offsetHeight <= available + 1 &&
