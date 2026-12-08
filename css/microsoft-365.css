@@ -354,7 +354,6 @@
   scroll-margin-top: var(--pin-top);
 }
 .tour-scene { position: relative; }
-.tour-pager { display: none; }
 .recorded-window {
   margin-inline: 5%;
   color: #f4f4ee;
@@ -446,17 +445,50 @@
   .recorded-titlebar { padding-inline: 8px; font-size: .75rem; }
   .tour-card { padding: 8px; border-radius: 13px; }
   .tour-card figcaption { padding-bottom: 7px; }
-  .tour-paged .recorded-composition { width: min(92%, 32rem); padding: 1rem 0 2.25rem; }
-  .tour-paged .recorded-window { margin: 0; }
-  .tour-paged .tour-marker { display: none; }
-  .tour-paged .tour-cards { display: block; touch-action: pan-y pinch-zoom; }
-  .tour-paged .tour-card { border: 1px solid var(--line); padding: .75rem; box-shadow: none; }
-  .tour-paged .tour-card[hidden] { display: none; }
-  .tour-paged .tour-card img { width: 100%; max-height: 48svh; object-fit: contain; }
-  .tour-paged .tour-pager { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; margin-block: .6rem .35rem; }
-  .tour-pager span { padding: .25rem .5rem; border-radius: .75rem; background: var(--surface); color: var(--ink); font-size: .8125rem; font-variant-numeric: tabular-nums; }
-  .tour-pager button { cursor: pointer; min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
-  .tour-pager button:disabled { opacity: .5; cursor: default; }
+  .recorded-workspace {
+    --pin-top: var(--header-height);
+    --step-distance: clamp(130px, 26svh, 225px);
+    --stage-green: color-mix(in srgb, var(--accent) 44%, #092620);
+    background-color: var(--stage-green);
+    background-image:
+      linear-gradient(90deg, #c0f1df0c 1px, transparent 1px),
+      linear-gradient(#c0f1df0c 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .tour-ready .recorded-composition {
+    width: 100%; padding: 0; height: calc(100svh - var(--pin-top)); overflow: clip;
+  }
+  .tour-ready .tour-scene { height: 100%; display: grid; align-items: center; }
+  .tour-ready .recorded-window {
+    position: relative; justify-self: end; width: calc(60% + 26% * var(--window-entry, 1)); margin: 0;
+    border-radius: .8rem 0 0 .8rem; box-shadow: 0 16px 42px #05251e55;
+    transform: perspective(900px) rotateY(calc((1 - var(--window-entry, 1)) * -7deg));
+    transform-origin: right center;
+  }
+  .tour-ready .recorded-titlebar { padding: .5rem .75rem; }
+  .tour-ready .workspace-media { margin: 0; height: min(81vw, 43svh, 24rem); container-type: size; }
+  .tour-ready .tour-base, .tour-ready .tour-base picture { display: block; width: 100%; height: 100%; }
+  .tour-ready .tour-base img { width: 100%; height: 100%; object-fit: cover; object-position: 32% 0; border-radius: 0; }
+  /* Match the pane to the same scaled 1536 × 816 capture as the underlying image. */
+  .tour-ready .workspace-preview {
+    left: calc(max(47.1354cqw, 88.725cqh) - max(0px, 60.235cqh - 32cqw));
+    top: max(10.2941cqh, 5.469cqw); width: auto; right: 0; height: max(86.3971cqh, 45.9cqw);
+  }
+  .tour-ready .tour-cards { display: block; inset: 0; container-type: size; }
+  .tour-ready .tour-card {
+    position: absolute; top: 50%; left: 5%; width: min(67%, 19rem);
+    padding: .45rem; border: 1px solid var(--line); border-radius: .7rem;
+    box-shadow: 0 8px 26px #03241b40; transform-origin: left bottom;
+    transform: translate(4%, -94%) scale(.70);
+  }
+  .tour-ready .tour-card.tour-current { z-index: 1; transform: translate(0, 3%); }
+  .tour-ready .tour-card:nth-child(n):not(.in-scene) { transform: translate(-5%, 12%) scale(.96); }
+  .tour-ready .tour-card figcaption { font-size: .75rem; padding: 0 .15rem .3rem; }
+  .tour-ready .tour-card img { width: 100%; height: auto; max-height: 28svh; border-radius: .375rem; }
+  .tour-static .recorded-composition { width: min(92%, 29rem); padding-block: 1.5rem; }
+  .tour-static .recorded-window { margin: 0 0 1rem; }
+  .tour-static .tour-cards { grid-template-columns: 1fr; }
+  .tour-static .tour-marker { display: none; }
 }
 @media (max-height: 530px) and (min-width: 701px) {
   .tour-ready .recorded-window { width: min(90%, 48svh * 32 / 17); }
