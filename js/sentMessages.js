@@ -37,6 +37,41 @@
     let loaded = false;
     let pending = null;
     let busy = false;
+    let deliveryTimer;
+    let checkingDelivery = false;
+    const isPending = msg => msg.delivery === "sending" || msg.delivery === "queued";
+
+    function scheduleDeliveryCheck() {
+      clearTimeout(deliveryTimer);
+      if (entry.isConnected && entry.open && !checkingDelivery && Array.from(history.values()).some(isPending)) {
+        deliveryTimer = setTimeout(checkDelivery, 10000);
+      }
+    }
+
+    async function checkDelivery() {
+      const queued = Array.from(history.values()).filter(isPending);
+      if (!entry.open || !entry.isConnected || !queued.length) return;
+      if (busy || document.hidden) { scheduleDeliveryCheck(); return; }
+      checkingDelivery = true;
+      try {
+        const before = Math.max(...queued.map(msg => msg.seq)) + 1;
+        const page = await call("read", {before});
+        let changed = false;
+        for (const msg of page.messages) {
+          const saved = history.get(msg.seq);
+          if (saved && isPending(saved) && !isPending(msg)) {
+            saved.delivery = msg.delivery;
+            changed = true;
+          }
+        }
+        if (changed) render();
+      } catch {
+        // Keep the last confirmed state and retry while the thread is open.
+      } finally {
+        checkingDelivery = false;
+        scheduleDeliveryCheck();
+      }
+    }
 
     async function call(action, payload) {
       const token = await root.auth.getAccessToken();
@@ -55,7 +90,8 @@
         time.dateTime = msg.created_at;
         article.append(byline, time, element("p", msg.body));
         if (msg.delivery === "unconfirmed") article.append(element("small", "Saved to this case. Email delivery could not be confirmed."));
-        if (msg.delivery === "sending" || msg.delivery === "queued") article.append(element("small", "Saved · Email notification pending"));
+        if (msg.delivery === "sent") article.append(element("small", "Email notification sent to Polymai"));
+        if (isPending(msg)) article.append(element("small", "Saved · Email notification pending"));
         list.append(article);
       }
     }
@@ -69,6 +105,7 @@
         ? (history.size ? "" : "Replies will appear here.")
         : "Continue this case by email. The reply address differs from your verified account email.";
       loaded = true;
+      scheduleDeliveryCheck();
     }
     async function load(append) {
       if (busy) return;
@@ -83,7 +120,10 @@
     }
     refresh.addEventListener("click", () => load(false));
     older.addEventListener("click", () => load(true));
-    entry.addEventListener("toggle", () => { if (entry.open && !loaded) load(false); });
+    entry.addEventListener("toggle", () => {
+      if (entry.open && !loaded) load(false);
+      else scheduleDeliveryCheck();
+    });
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const body = input.value.trim();
