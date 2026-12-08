@@ -448,7 +448,7 @@
   .recorded-workspace {
     --pin-top: var(--header-height);
     --step-distance: clamp(130px, 26svh, 225px);
-    background-color: color-mix(in srgb, var(--paper) 78%, transparent);
+    background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper) 78%, transparent) 160px);
   }
   .tour-ready .recorded-composition {
     width: 100%; padding: 0; height: calc(100svh - var(--pin-top)); overflow: clip;
