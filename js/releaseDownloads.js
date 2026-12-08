@@ -3,14 +3,14 @@
   const releaseBucket = "app684-teams-releases";
   const releases = {
     teams: {
-      folder: "1.0.223",
+      folder: "1.0.224",
       filename: "polymai-m365.sppkg",
-      sha256: "1b75357e49851ad88ac5b242fc3e57a60d87d7a625fb3816e74bac1e52a916e3",
+      sha256: "935e197ecb660bb4fbfa4e487db13bb5334dd1ac595f76a9cc4720d9b1bf9a9f",
     },
     connect: {
-      folder: "1.0.223",
-      filename: "Polymai-Connect-2.3.2-windows-x64.zip",
-      sha256: "6b80a4ecdaaa6128b372331436315d4eba1505b9dda4cf4ff43fe60e2f5e1802",
+      folder: "1.0.224",
+      filename: "Polymai-Connect-2.3.3-windows-x64.zip",
+      sha256: "afef8ade194e235e4db4f045c964158c604170d0c5aade307c0304b20d4bfba3",
     },
   };
 
