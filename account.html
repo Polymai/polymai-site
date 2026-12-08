@@ -18,7 +18,7 @@
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/components.css?v=account-menu">
+    <link rel="stylesheet" href="css/components.css?v=account-settings">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
@@ -53,10 +53,14 @@
 
     <main id="main" class="account-main">
       <section class="section account-hero">
-        <div class="account-hero-panel" data-reveal>
+        <div class="account-hero-panel">
           <div class="account-hero-intro">
             <p class="eyebrow">Account</p>
             <h1>Your Polymai account.</h1>
+            <nav class="account-actions" aria-label="Account shortcuts" data-account-shortcuts>
+              <a class="button button-secondary" href="#my-apps">My apps</a>
+              <a class="button button-secondary" href="#connection-tokens">VS Code connection keys</a>
+            </nav>
             <p class="account-status form-status" id="accountStatus" role="status" aria-live="polite">
               <span class="account-status-dot" aria-hidden="true"></span>
               <span class="account-status-text">Loading account...</span>
@@ -79,6 +83,9 @@
               <span>Workspace members &middot; <span id="memberCount"></span></span>
             </div>
             <a href="#messages">Messages</a>
+            <a href="#my-apps">My apps</a>
+            <a href="#connection-tokens">VS Code connection keys</a>
+            <a href="#plan-usage">Plan and usage</a>
             <button type="button" id="refreshAccountButton">Refresh account</button>
             <button type="button" id="signOutButton">Sign out</button>
           </div>
@@ -168,7 +175,7 @@
             <h2 id="vs-code-title">Polymai for VS Code</h2>
             <a class="button button-secondary" href="https://marketplace.visualstudio.com/items?itemName=Polymai.polymai" target="_blank" rel="noreferrer">Get the VS Code extension <svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6L10 14m-1-9H4v15h15v-5"/></svg></a>
           </header>
-          <article class="account-panel account-plan-panel account-wide-panel" data-reveal>
+          <article class="account-panel account-plan-panel account-wide-panel" id="plan-usage" tabindex="-1">
             <div class="account-panel-head">
               <div>
                 <p class="eyebrow">Current package</p>
@@ -188,7 +195,7 @@
             <div class="account-plan-meta">
               <div>
                 <span>Total apps</span>
-                <strong id="totalApps">0</strong>
+                <strong id="totalApps">&mdash;</strong>
               </div>
             </div>
             <div class="account-actions">
@@ -197,10 +204,10 @@
             </div>
           </article>
 
-          <article class="account-panel account-wide-panel" data-reveal>
+          <article class="account-panel account-wide-panel" id="connection-tokens" tabindex="-1">
             <div class="account-panel-head">
               <div>
-                <h3>Account connection tokens</h3>
+                <h3>VS Code connection keys</h3>
               </div>
               <button class="button button-secondary" type="button" id="refreshPluginTokensButton">Refresh tokens</button>
             </div>
@@ -227,19 +234,21 @@
             </div>
           </article>
 
-          <article class="account-panel account-wide-panel" data-reveal>
+          <article class="account-panel account-wide-panel" id="my-apps" tabindex="-1">
             <div class="account-panel-head">
               <div>
-                <p class="eyebrow">Your apps</p>
-                <h3>Recent apps</h3>
+                <h3>My apps</h3>
               </div>
             </div>
+            <p class="account-muted">Apps registered by VS Code for <strong id="appsAccountEmail">this account</strong>. You can check the connected email in the extension under Settings &rarr; Account.</p>
             <div class="account-list" id="appsList">
               <div class="account-empty">Loading apps...</div>
             </div>
+            <p id="appsStatus" role="status"></p>
+            <button type="button" class="button button-secondary" id="loadMoreApps" hidden>Show more apps</button>
           </article>
 
-          <article class="account-panel account-wide-panel" id="billingPanel" data-reveal hidden>
+          <article class="account-panel account-wide-panel" id="billingPanel" hidden>
             <div class="account-panel-head">
               <div>
                 <p class="eyebrow">Billing</p>
@@ -298,8 +307,8 @@
     <script src="js/navigation.js?v=account-cases"></script>
     <script src="js/releaseDownloads.js?v=1.0.222"></script>
     <script src="js/imageLightbox.js"></script>
-    <script src="js/accountProducts.js?v=account-menu"></script>
-    <script src="js/account.js?v=messages"></script>
+    <script src="js/accountProducts.js?v=account-settings"></script>
+    <script src="js/account.js?v=account-settings"></script>
     <script src="js/sentMessages.js?v=account-cases"></script>
     <script src="js/contact.js?v=account-cases"></script>
     <script src="js/reveal.js"></script>

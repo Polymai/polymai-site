@@ -4629,6 +4629,10 @@
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
+.account-panel[id][tabindex="-1"] { scroll-margin-top: calc(var(--header-height) + 16px); }
+#appsAccountEmail { overflow-wrap: anywhere; }
+#appsStatus:empty { display: none; }
+#loadMoreApps[hidden] { display: none; }
 .account-menu { position: relative; flex: 0 0 auto; z-index: 6; }
 .account-menu summary {
   display: grid; place-items: center; width: 44px; height: 44px;

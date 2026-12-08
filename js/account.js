@@ -2,6 +2,9 @@
   const root = window.Polymai || {};
   let lastSummary = null;
   let loadingDepth = 0;
+  const appsPerPage = 20;
+  let registeredApps = [];
+  let appRequest = 0;
 
   function qs(id) {
     return document.getElementById(id);
@@ -78,7 +81,7 @@
     const list = qs("appsList");
     if (!list) return;
     if (!apps || !apps.length) {
-      list.innerHTML = '<div class="account-empty">No apps recorded yet. Apps appear here after the VS Code extension reports a build.</div>';
+      list.innerHTML = '<div class="account-empty">No apps are registered to this account yet.</div>';
       return;
     }
     list.innerHTML = apps.map((app) => {
@@ -97,6 +100,50 @@
         </article>
       `;
     }).join("");
+  }
+
+  async function loadApps(reset = false) {
+    const accountId = lastSummary?.account?.id;
+    if (!accountId) return;
+    const request = ++appRequest;
+    const button = qs("loadMoreApps");
+    button.disabled = true;
+    if (reset) {
+      registeredApps = [];
+      qs("appsList").textContent = "";
+      setText("totalApps", "—");
+      button.hidden = true;
+    }
+    setText("appsStatus", "Loading apps…");
+    try {
+      const last = registeredApps.at(-1);
+      let query = root.auth.getClient().schema("polymai").from("apps")
+        .select("id, app_key, display_name, status, created_at", last ? {} : { count: "exact" })
+        .eq("account_id", accountId)
+        .order("created_at", { ascending: false }).order("id", { ascending: false })
+        .limit(appsPerPage + 1);
+      if (last) {
+        query = query.or(`created_at.lt.${last.created_at},and(created_at.eq.${last.created_at},id.lt.${last.id})`);
+      }
+      const { data, count, error } = await query;
+      if (request !== appRequest) return;
+      if (error || !Array.isArray(data)) throw new Error("app_list_unavailable");
+      registeredApps.push(...data.slice(0, appsPerPage));
+      renderApps(registeredApps);
+      if (count != null) setText("totalApps", count);
+      button.hidden = data.length <= appsPerPage;
+      button.textContent = "Show more apps";
+      setText("appsStatus", registeredApps.length ? `${registeredApps.length} ${registeredApps.length === 1 ? "app" : "apps"} shown` : "");
+      return true;
+    } catch {
+      if (request !== appRequest) return;
+      setText("appsStatus", "Could not load your registered apps. Try again.");
+      button.textContent = "Retry";
+      button.hidden = false;
+      return false;
+    } finally {
+      if (request === appRequest) button.disabled = false;
+    }
   }
 
   function renderInvoices(invoices) {
@@ -190,6 +237,7 @@
     const email = user.email || "";
     const workspaceLabel = account.name && account.name !== email ? account.name : "Personal workspace";
     setText("accountEmail", email || "-");
+    setText("appsAccountEmail", email || "this account");
     setText("workspaceName", workspaceLabel);
     setText("planName", planName(currentPlan));
     setText("subscriptionStatus", entitlement.subscription_status || "free");
@@ -203,7 +251,6 @@
     setText("quotaLimit", limit);
     setText("quotaRemaining", Number(entitlement.apps_remaining || 0));
     setText("periodEnd", formatDate(entitlement.period_end));
-    setText("totalApps", Number(stats.totalApps || 0));
     setText("memberCount", Array.isArray(stats.members) ? stats.members.length : 1);
 
     const progress = qs("quotaProgress");
@@ -212,7 +259,6 @@
     const billingPanel = qs("billingPanel");
     if (portal) portal.hidden = !hasBillingHistory;
     if (billingPanel) billingPanel.hidden = !hasBillingHistory;
-    renderApps(stats.apps || []);
     renderInvoices(invoices);
   }
 
@@ -225,7 +271,9 @@
     try {
       const summary = await root.auth.callAction("account.summary", {}, { timeoutMs: 18000 });
       renderSummary(summary);
-      setStatus("Account is up to date.", "success");
+      const appsLoaded = await loadApps(true);
+      if (appsLoaded) setStatus("Account is up to date.", "success");
+      else setStatus("Account loaded. Check My apps to retry loading your list.", "warning");
     } catch (error) {
       if (/sign in/i.test(String(error && error.message || error))) {
         window.location.href = root.auth.pageUrl("login.html");
@@ -358,6 +406,12 @@
     }
 
     root.releaseDownloads.init();
+    qs("loadMoreApps").addEventListener("click", async () => {
+      const loaded = await loadApps();
+      if (loaded && qs("accountStatus").classList.contains("is-warning")) {
+        setStatus("Registered apps refreshed.", "success");
+      }
+    });
     const portal = qs("billingPortalButton");
     if (portal) portal.addEventListener("click", openBillingPortal);
     const refresh = qs("refreshInvoicesButton");

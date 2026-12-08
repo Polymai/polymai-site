@@ -4,6 +4,7 @@
   const trigger = menu.querySelector("summary");
   const messages = menu.querySelector('a[href="#messages"]');
   const links = [...productLinks, messages];
+  const shortcutLinks = Array.from(document.querySelectorAll('[data-account-shortcuts] a, #accountMenu a')).filter(link => link !== messages);
   const storageKey = "polymai.account.product";
 
   function show(id) {
@@ -18,6 +19,12 @@
     try { sessionStorage.setItem(storageKey, id); } catch { /* Optional preference. */ }
   }
 
+  function revealTarget(target) {
+    if (!target || target.hidden || target.closest("[hidden]")) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+
   function restore() {
     const target = document.getElementById(location.hash.slice(1));
     const section = target?.closest(".account-grid-section");
@@ -29,18 +36,21 @@
     show(active);
     menu.open = false;
     history.replaceState({ ...history.state, accountProduct: active }, "");
+    if (section && target !== section) revealTarget(target);
   }
 
-  for (const link of links) {
+  for (const link of [...links, ...shortcutLinks]) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      const id = link.hash.slice(1);
-      if (!link.hasAttribute("aria-current") || location.hash !== link.hash) {
+      const target = document.getElementById(link.hash.slice(1));
+      const id = target.closest(".account-grid-section").id;
+      if (location.hash !== link.hash) {
         history.pushState({ ...history.state, accountProduct: id }, "", link.hash);
       }
       show(id);
       menu.open = false;
+      if (shortcutLinks.includes(link)) revealTarget(target);
       if (link === messages) document.getElementById(id).focus({ preventScroll: true });
     });
   }
