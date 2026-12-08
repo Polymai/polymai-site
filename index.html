@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Polymai | Build apps in Microsoft Teams or VS Code</title>
+    <meta name="description" content="Build internal apps in Teams and SharePoint with Microsoft 365 Copilot, or build web apps in VS Code with your own coding agent. Explore both Polymai products.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Polymai">
+    <meta name="application-name" content="Polymai">
+    <meta name="theme-color" content="#fbfbf7">
+    <link rel="canonical" href="https://polymai.com/">
+    <link rel="alternate" type="text/plain" href="https://polymai.com/llms.txt" title="Polymai answer-engine summary">
+    <meta property="og:site_name" content="Polymai">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Polymai | Build apps in Microsoft Teams or VS Code">
+    <meta property="og:description" content="Build internal apps in Teams and SharePoint with Microsoft 365 Copilot, or build web apps in VS Code with your own coding agent. Explore both Polymai products.">
+    <meta property="og:url" content="https://polymai.com/">
+    <meta property="og:image" content="https://polymai.com/assets/polymai-hero-background.png">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="Polymai interface background for controlled AI app building.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Polymai | Build apps in Microsoft Teams or VS Code">
+    <meta name="twitter:description" content="Build internal apps in Teams and SharePoint with Microsoft 365 Copilot, or build web apps in VS Code with your own coding agent. Explore both Polymai products.">
+    <meta name="twitter:image" content="https://polymai.com/assets/polymai-hero-background.png">
+    <meta name="twitter:image:alt" content="Polymai interface background for controlled AI app building.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="data/supabaseConfig.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/components.css?v=full-setup-capture">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/microsoft-365.css?v=workspace-crop">
+    <link rel="stylesheet" href="css/workflowStory.css?v=covered-parts">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://polymai.com/#organization",
+            "name": "Polymai",
+            "url": "https://polymai.com/",
+            "logo": "https://polymai.com/assets/favicon.svg",
+            "description": "CarbMind AB develops Polymai for Microsoft 365 and Polymai for VS Code.",
+            "legalName": "CarbMind AB"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://polymai.com/#website",
+            "url": "https://polymai.com/",
+            "name": "Polymai",
+            "publisher": {
+              "@id": "https://polymai.com/#organization"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://polymai.com/#webpage",
+            "url": "https://polymai.com/",
+            "name": "Polymai | Build apps in Microsoft Teams or VS Code",
+            "description": "Build internal apps in Teams and SharePoint with Microsoft 365 Copilot, or build web apps in VS Code with your own coding agent. Explore both Polymai products.",
+            "isPartOf": {
+              "@id": "https://polymai.com/#website"
+            },
+            "about": [
+              {
+                "@id": "https://polymai.com/microsoft-365.html#software"
+              },
+              {
+                "@id": "https://polymai.com/#software"
+              }
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://polymai.com/assets/polymai-hero-background.png",
+              "width": 1672,
+              "height": 941
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://polymai.com/#software",
+            "name": "Polymai for VS Code",
+            "applicationCategory": "DeveloperApplication",
+            "url": "https://polymai.com/developers.html",
+            "description": "Polymai is an app-building workflow in VS Code that turns a plain-language brief into a scoped plan, coordinates a coding agent, and reconnects every build to ongoing provisioning, preview, checks, and future changes.",
+            "featureList": [
+              "AI-assisted app planning",
+              "Structured Tinyfiles app output",
+              "Ongoing service provisioning after builds and updates",
+              "Preview and visual checks",
+              "Scoped iteration handoff",
+              "Secret-safe provider boundaries"
+            ],
+            "publisher": {
+              "@id": "https://polymai.com/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "Free",
+              "url": "https://polymai.com/login.html",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock"
+            },
+            "softwareRequirements": "Visual Studio Code"
+          },
+          {
+            "@id": "https://polymai.com/microsoft-365.html#software",
+            "@type": "SoftwareApplication",
+            "name": "Polymai for Microsoft 365",
+            "url": "https://polymai.com/microsoft-365.html",
+            "applicationCategory": "BusinessApplication"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://polymai.com/#answers",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which Polymai product should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Polymai for Microsoft 365 for internal apps your team uses in Teams or SharePoint. Choose Polymai for VS Code to build a web app in your own workspace with a coding agent and your own service accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I build in Microsoft Teams?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A project portfolio or a team questionnaire can keep its records in SharePoint and use your existing Microsoft 365 permissions. See the example apps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who needs a Microsoft 365 Copilot licence?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each person who builds or uses AI features with Microsoft 365 Copilot needs a paid Microsoft 365 Copilot licence. Colleagues with app access can use its non-AI features without that licence. Check the requirements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I build with Codex or Claude Code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. In VS Code, run your chosen coding agent after Polymai prepares the task. In Teams, optional Polymai Connect for Windows connects your signed-in local Codex or Claude Code installation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which services can a VS Code app use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The extension prepares the services your project needs, such as Supabase for sign-in and data, Stripe for payments, or GitHub for publishing. See the service requirements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the free VS Code extension include?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Polymai Free includes up to ten new apps per month in VS Code. External AI and service usage is billed through your provider accounts."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-nav-header>
+      <div class="nav-shell">
+        <a class="wordmark" href="#top" aria-label="Polymai home">
+          <span>Polymai</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Open navigation">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="navMenu" aria-label="Primary navigation">
+          <a href="microsoft-365.html">Microsoft 365</a>
+          <a href="developers.html">VS Code</a>
+          <a href="#workflow">How it works</a>
+          <a href="examples.html">Examples</a>
+          <a href="account.html">Account</a>
+          <button class="theme-options" id="themeOptions" type="button" aria-label="Style theme">
+            <span class="theme-option-icon theme-current-icon theme-option-icon-bright" aria-hidden="true"></span>
+            <span class="theme-current-label">Light</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="home-product-backdrop">
+        <section class="m365-hero" id="top" aria-labelledby="home-title">
+          <div class="m365-hero-copy" data-reveal>
+            <h1 id="home-title">Build apps in Teams or VS Code.</h1>
+            <p>Describe what your team needs. Polymai turns it into a build plan you can review.</p>
+            <div class="m365-hero-actions" aria-label="Choose your platform">
+              <a class="button button-primary" href="microsoft-365.html">Build in Microsoft Teams</a>
+              <a class="button button-secondary" href="https://marketplace.visualstudio.com/items?itemName=Polymai.polymai" target="_blank" rel="noreferrer" aria-label="Get the Polymai VS Code extension (opens in a new tab)">Get the VS Code extension</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="recorded-workspace" id="recorded-build" aria-label="Inside Polymai for VS Code">
+          <div class="recorded-composition" id="vscode-screens">
+            <div class="tour-scene">
+              <div class="recorded-window">
+                <div class="recorded-titlebar">
+                  <strong>Polymai for VS Code</strong>
+                </div>
+                <div class="workspace-crop">
+                <div class="workspace-media">
+                <figure class="tour-base" tabindex="-1">
+                  <picture>
+                    <source media="(max-width: 700px)" srcset="assets/vscode/polymai-com-workspace-small.webp" width="1056" height="561">
+                    <img src="assets/vscode/polymai-com-workspace.webp" width="1536" height="816" fetchpriority="high" alt="VS Code with Polymai settings on the left and a preview of the new Polymai.com homepage on the right.">
+                  </picture>
+                  <figcaption class="visually-hidden">Building Polymai.com in VS Code.</figcaption>
+                </figure>
+                </div>
+                </div>
+              </div>
+              <div class="tour-cards">
+                <figure id="view-app-brief" class="tour-card" data-lightbox data-full-image="assets/vscode/app-brief.webp">
+                  <figcaption>Write the brief</figcaption>
+                  <picture>
+                    <source media="(max-width: 700px)" srcset="assets/vscode/app-brief-phone-thumb.webp" width="640" height="323">
+                    <img src="assets/vscode/app-brief-thumb.webp?v=2" width="960" height="724" loading="lazy" decoding="async" alt="The opening brief for the Logo72 AI branding app in Polymai.">
+                  </picture>
+                </figure>
+                <figure id="view-workspace-setup" class="tour-card" data-lightbox data-full-image="assets/vscode/workspace-setup.webp">
+                  <figcaption>Check the workspace</figcaption>
+                  <img src="assets/vscode/workspace-setup-thumb.webp?v=2" width="960" height="345" loading="lazy" decoding="async" alt="The onboarding checklist confirms that the first app files were detected.">
+                </figure>
+                <figure id="view-agent-settings" class="tour-card" data-lightbox data-full-image="assets/vscode/agent-settings.webp">
+                  <figcaption>Connect your AI</figcaption>
+                  <img src="assets/vscode/agent-settings-thumb.webp?v=2" width="960" height="232" loading="lazy" decoding="async" alt="The AI connection setting showing Codex (ChatGPT sign-in).">
+                </figure>
+                <figure id="view-coding-agent" class="tour-card" data-lightbox data-full-image="assets/vscode/coding-agent.webp">
+                  <figcaption>Hand off the plan</figcaption>
+                  <img src="assets/vscode/coding-agent-thumb.webp" width="2030" height="1695" loading="lazy" decoding="async" alt="Polymai offers Codex, Claude Code and a copyable task for another coding agent.">
+                </figure>
+                <figure id="view-app-preview" class="tour-card" data-lightbox data-full-image="assets/vscode/app-preview.webp">
+                  <figcaption>Preview the result</figcaption>
+                    <picture>
+                    <source media="(max-width: 640px)" data-full-image="assets/vscode/app-preview-mobile.webp" srcset="assets/vscode/app-preview-mobile-thumb.webp" width="1950" height="3150">
+                    <img src="assets/vscode/app-preview-thumb.webp" width="3000" height="1887" loading="lazy" decoding="async" alt="The Logo72 branding studio running in the browser after the build.">
+                  </picture>
+                </figure>
+                <figure id="view-github-publish" class="tour-card" data-lightbox data-full-image="assets/vscode/github-publish.webp">
+                  <figcaption>Prepare to publish</figcaption>
+                  <img src="assets/vscode/github-publish-thumb.webp" width="2100" height="1220" loading="lazy" decoding="async" alt="The connected demo repository, its GitHub Pages address and the Publish to GitHub button in Polymai.">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="demo-hero" id="build-demo" aria-labelledby="build-demo-title">
+        <div class="demo-hero-inner">
+          <div class="demo-hero-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Example app</p>
+              <h2 id="build-demo-title">How we built Logo72 AI with Polymai</h2>
+            </div>
+            <div class="demo-hero-intro">
+              <p>Watch us build a branding studio from one prompt, or try the finished app.</p>
+              <div class="demo-hero-actions" aria-label="Logo72 AI demo links">
+                <a class="button button-primary" href="https://polymai.github.io/logo72-ai/" target="_blank" rel="noreferrer" aria-label="Open the live Logo72 AI app (opens in a new tab)">
+                  Try the example app
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a class="button button-secondary" href="https://youtu.be/U-IyycP-5BE" target="_blank" rel="noreferrer" aria-label="Watch the Logo72 AI build on YouTube (opens in a new tab)">
+                  Watch the build
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-hero-grid">
+            <figure class="demo-video-card" data-reveal>
+              <div class="m365-window-bar" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="demo-video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/U-IyycP-5BE"
+                  title="Watch Polymai create the Logo72 AI branding SaaS"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption>
+                <span>Build recording</span>
+                Logo72 AI — from brief to working product
+              </figcaption>
+            </figure>
+
+            <aside class="demo-prompt-card" data-reveal aria-labelledby="demo-prompt-title">
+              <img class="demo-result-image" src="assets/logo72-app-preview.webp" width="1430" height="845" loading="lazy" alt="Logo72 AI, the branding studio we built for this demo.">
+              <details>
+                <summary id="demo-prompt-title">View the original prompt</summary>
+                <blockquote>
+                  <p>Build a really stylish AI branding SaaS called Logo72 AI. Users should sign up, choose one of three monthly packages, describe their business and preferred visual style, and generate four logo ideas.</p>
+                  <p>They can select a favorite and get a saved brand kit with the logo, colors, and font recommendations. Their previous branding projects should be available in a clean dashboard.</p>
+                  <p>Choose suitable package names, prices, generation limits, and features yourself. Use my connected Supabase, Stripe test mode, and OpenAI accounts. I am the only seller, so this is not a marketplace and should not use Stripe Connect.</p>
+                  <p>Make it feel like a premium design studio with an editorial off-white and black design, one acid-green accent, strong typography, subtle motion, and a custom generated hero image. On mobile, use a beautifully styled full-screen menu with centered navigation and CTA.</p>
+                </blockquote>
+              </details>
+              <div class="demo-prompt-result">
+                <span aria-hidden="true"></span>
+                <p><strong>Result:</strong> a live, service-connected SaaS with sign-in, packages, AI generation, payments, saved projects, and a responsive studio UI.</p>
+              </div>
+            </aside>
+          </div>
+          <p class="demo-takeaway" id="control-plane">Your code, data setup and deployment settings stay together in one project you can keep building on.</p>
+        </div>
+      </section>
+
+      <section class="workflow-story" id="workflow" aria-labelledby="workflow-title">
+        <div id="method" class="cycle-anchor"></div>
+        <div class="workflow-spread">
+          <div class="cycle-visual">
+            <div class="cycle-board">
+              <svg class="cycle-stack" viewBox="0 0 520 455" role="group" aria-label="Project layers">
+                <defs>
+                  <path id="flow-platform-face" d="M278 9 458 99Q476 108 458 117L278 207Q260 216 242 207L62 117Q44 108 62 99L242 9Q260 0 278 9Z"/>
+                  <clipPath id="flow-platform-clip"><use href="#flow-platform-face"/></clipPath>
+                  <path id="flow-cover-profile" d="M53 108Q53 103.5 62 99L242 9Q260 0 278 9L458 99Q467 103.5 467 108V500H53Z"/>
+                  <clipPath id="flow-covered-parts"><use href="#flow-cover-profile" y="-31"/></clipPath>
+                  <clipPath id="flow-landing-cover"><use href="#flow-cover-profile" y="-231"/></clipPath>
+                  <g id="flow-platform">
+                    <path class="iso-left" d="M53 108Q53 112.5 62 117L242 207Q251 211.5 260 211.5V227.5Q251 227.5 242 223L62 133Q53 128.5 53 124Z"/>
+                    <path class="iso-right" d="M260 211.5Q269 211.5 278 207L458 117Q467 112.5 467 108V124Q467 128.5 458 133L278 223Q269 227.5 260 227.5Z"/>
+                    <use class="iso-top" href="#flow-platform-face"/>
+                  </g>
+                  <g id="flow-unit" class="iso-solid">
+                    <path class="iso-left" d="M-12 6l12 6v-14l-12 -6z"/>
+                    <path class="iso-right" d="M12 6l-12 6v-14l12 -6z"/>
+                    <path class="iso-top" d="M0 -14l12 6 -12 6 -12 -6z"/>
+                  </g>
+                  <g id="flow-window" class="iso-solid">
+                    <path class="iso-left" d="M-3.6 1.8l96 48v-74.2l-96 -48z"/>
+                    <path class="iso-right" d="M96 48l-3.6 1.8v-74.2l3.6 -1.8z"/>
+                    <path class="iso-top" d="M0 -74.2l96 48 -3.6 1.8 -96 -48z"/>
+                    <g class="iso-wire" transform="matrix(1 .5 0 1 -3.6 -71)"><path d="M1 12h93M23 13v59m10-49h52v29H33zm0 38h45"/></g>
+                  </g>
+                  <g id="flow-line" class="iso-solid">
+                    <path class="iso-left" d="M-5 2.5l65 32.5v-6L-5 -3.5z"/>
+                    <path class="iso-right" d="M60 35l5-2.5v-6L60 29z"/>
+                    <path class="iso-top" d="M0 -6l65 32.5-5 2.5-65-32.5z"/>
+                  </g>
+                </defs>
+                <g data-project-layers>
+                  <g data-step="describe" class="project-layer is-active" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)"><rect x="26" y="15" width="130" height="153" rx="3"/><path d="M39 21v141M51 33h64m-64 9h43M50 61h89M50 82h69M50 103h89M50 124h55M50 145h77"/></g>
+                    </g>
+                    <g class="iso-parts">
+                      <use href="#flow-line" x="246.8" y="66.6" data-wave="2"/>
+                      <use href="#flow-line" x="221.6" y="79.2" data-wave="11"/>
+                      <use href="#flow-line" x="196.4" y="91.8" data-wave="20"/>
+                      <use href="#flow-line" x="171.2" y="104.4" data-wave="0"/>
+                      <use href="#flow-line" x="146" y="117" data-wave="9"/>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">DESCRIBE</text>
+                  </g>
+                  <g data-step="scope" class="project-layer" display="none" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)"><path d="M24 89h22q6 0 6-6V48q0-6 6-6h24m-30 47h30m-30 0v41q0 6 6 6h24M104 42h19v23h27m-46 24h46m-46 47h20v-24h26"/><g class="surface-pad"><rect x="10" y="79" width="22" height="20" rx="3"/><rect x="79" y="32" width="25" height="20" rx="3"/><rect x="79" y="79" width="25" height="20" rx="3"/><rect x="79" y="126" width="25" height="20" rx="3"/><circle cx="151" cy="65" r="5"/><circle cx="151" cy="89" r="5"/><circle cx="151" cy="112" r="5"/></g></g>
+                    </g>
+                    <g class="iso-parts">
+                      <use href="#flow-unit" x="177.2" y="59.4" data-wave="2"/>
+                      <use href="#flow-unit" x="320" y="74.4" data-wave="11"/>
+                      <use href="#flow-unit" x="263.6" y="102.6" data-wave="20"/>
+                      <use href="#flow-unit" x="363.2" y="123.6" data-wave="0"/>
+                      <use href="#flow-unit" x="207.2" y="130.8" data-wave="9"/>
+                      <use href="#flow-unit" x="334.4" y="138" data-wave="18"/>
+                      <use href="#flow-unit" x="306.8" y="151.8" data-wave="27"/>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">SCOPE</text>
+                  </g>
+                  <g data-step="build" class="project-layer" display="none" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)">
+                        <path d="M66 109h22q7 0 7 7v15q0 7 7 7h20m-6-5 6 5-6 5"/>
+                        <path d="M63 101h31q8 0 8 8v14h17" opacity=".4"/>
+                      </g>
+                    </g>
+                    <g class="iso-parts">
+                      <g data-wave="4">
+                        <g transform="matrix(1.2 .6 -1.2 .6 184 76)">
+                          <path class="iso-right" d="M0 0h62v67H0z"/>
+                          <path class="iso-top" d="M-3 -4h51l11 11v56H-3z"/>
+                          <path class="iso-wire" d="M48-4V7h11M4 29h40m-40 7h31m-31 7h36m-36 7h20"/>
+                          <text class="build-file-name" x="4" y="21">TASK.md</text>
+                        </g>
+                      </g>
+                      <g data-wave="8">
+                        <g transform="matrix(1 -.42 0 1 229 149)">
+                          <rect class="iso-right" x="4" y="-114" width="172" height="114" rx="4"/>
+                          <rect class="iso-top" y="-118" width="172" height="114" rx="4"/>
+                          <path class="iso-wire" d="M0-94h172M21-94v90M8-106h5"/>
+                          <text class="build-file-name" x="24" y="-101">app.js</text>
+                          <g class="build-source">
+                            <text x="28" y="-74">async function</text>
+                            <text x="28" y="-59">submit(brief) {</text>
+                            <text x="28" y="-16">}</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g data-wave="20">
+                        <g transform="matrix(1 -.42 0 1 229 149)">
+                          <rect class="build-added-line" x="5" y="-52" width="162" height="21" rx="2"/>
+                          <text class="build-source" x="10" y="-37">+  await save(brief);</text>
+                        </g>
+                      </g>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">BUILD</text>
+                  </g>
+                  <g data-step="preview" class="project-layer" display="none" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)"><rect x="14" y="21" width="152" height="139" rx="5"/><path d="M14 41h152M44 41v119M23 51h13m-13 9h9m-9 13h12"/><rect x="54" y="53" width="99" height="43" rx="2"/><rect x="54" y="105" width="46" height="38" rx="2"/><rect x="107" y="105" width="46" height="38" rx="2"/><path d="M22 31h4m4 0h4m4 0h4m16 53 24-19 18 12 13-9 17 13"/></g>
+                    </g>
+                    <g class="iso-parts">
+                      <use href="#flow-window" x="249.2" y="55.8" data-wave="2"/>
+                      <use href="#flow-window" x="210.8" y="103.8" data-wave="11"/>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">PREVIEW</text>
+                  </g>
+                  <g data-step="check" class="project-layer" display="none" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)"><path d="M16 40h148M16 67h148M16 94h148M16 121h148M16 148h148"/><path d="M20 31h33m-33 27h22m-22 27h32m-32 27h25m-25 27h30"/><rect x="70" y="22" width="12" height="12" rx="2"/><rect x="98" y="22" width="12" height="12" rx="2"/><rect x="126" y="22" width="12" height="12" rx="2"/><rect x="70" y="49" width="12" height="12" rx="2"/><rect x="98" y="49" width="12" height="12" rx="2"/><rect x="126" y="49" width="12" height="12" rx="2"/><rect x="70" y="76" width="12" height="12" rx="2"/><rect x="98" y="76" width="12" height="12" rx="2"/><rect x="126" y="76" width="12" height="12" rx="2"/><rect x="70" y="103" width="12" height="12" rx="2"/><rect x="98" y="103" width="12" height="12" rx="2"/><rect x="126" y="103" width="12" height="12" rx="2"/><rect x="70" y="130" width="12" height="12" rx="2"/><rect x="98" y="130" width="12" height="12" rx="2"/><rect x="126" y="130" width="12" height="12" rx="2"/></g>
+                    </g>
+                    <g class="iso-parts">
+                      <use href="#flow-unit" x="317.6" y="56.4" data-wave="2"/>
+                      <use href="#flow-unit" x="285.2" y="72.6" data-wave="11"/>
+                      <use href="#flow-unit" x="351.2" y="73.2" data-wave="20"/>
+                      <use href="#flow-unit" x="252.8" y="88.8" data-wave="0"/>
+                      <use href="#flow-unit" x="318.8" y="89.4" data-wave="9"/>
+                      <use href="#flow-unit" x="286.4" y="105.6" data-wave="18"/>
+                      <use href="#flow-unit" x="352.4" y="106.2" data-wave="27"/>
+                      <use href="#flow-unit" x="188" y="121.2" data-wave="7"/>
+                      <use href="#flow-unit" x="254" y="121.8" data-wave="16"/>
+                      <use href="#flow-unit" x="320" y="122.4" data-wave="25"/>
+                      <use href="#flow-unit" x="287.6" y="138.6" data-wave="5"/>
+                      <use href="#flow-unit" x="255.2" y="154.8" data-wave="14"/>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">CHECK</text>
+                  </g>
+                  <g data-step="iterate" class="project-layer" display="none" transform="translate(0 157)">
+                    <use href="#flow-platform"/>
+                    <g clip-path="url(#flow-platform-clip)" aria-hidden="true">
+                      <g class="surface-pattern" transform="matrix(1.2 .6 -1.2 .6 260 0)"><path d="M15 99h143M32 99c21 0 20-54 44-54h25c23 0 20 54 46 54M60 99c16 0 15 37 36 37h30c12 0 19-16 27-26"/><g class="surface-pad"><circle cx="32" cy="99" r="8"/><circle cx="72" cy="99" r="7"/><circle cx="97" cy="45" r="9"/><circle cx="112" cy="136" r="8"/><circle cx="149" cy="99" r="11"/><circle cx="149" cy="99" r="5"/></g></g>
+                    </g>
+                    <g class="iso-parts">
+                      <use href="#flow-unit" x="179.6" y="72.6" data-wave="2"/>
+                      <use href="#flow-unit" x="322.4" y="79.2" data-wave="11"/>
+                      <use href="#flow-unit" x="227.6" y="96.6" data-wave="20"/>
+                      <use href="#flow-unit" x="231.2" y="142.8" data-wave="0"/>
+                      <use href="#flow-unit" x="320" y="142.8" data-wave="9"/>
+                    </g>
+                    <text class="rim-name" transform="translate(282 216) skewY(-26.565)">ITERATE</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <p class="cycle-caption"><strong>Build brief</strong></p>
+          </div>
+          <div class="cycle-copy">
+            <h2 id="workflow-title">How a Polymai project takes shape</h2>
+              <details class="cycle-step" name="build-cycle" data-step="describe" open>
+                <summary>Write the brief</summary>
+                <div class="cycle-description"><p>Tell Polymai who the app is for, what people need to do and what a good result looks like.</p><small>Output &middot; <strong>Build brief</strong></small></div>
+              </details>
+              <details class="cycle-step" name="build-cycle" data-step="scope">
+                <summary>Set the scope</summary>
+                <div class="cycle-description"><p>Review the pages, data and services in the plan. Agree on the scope before the first file changes.</p><small>Output &middot; <strong>Reviewed build plan</strong></small></div>
+              </details>
+              <details class="cycle-step" name="build-cycle" data-step="build">
+                <summary>Build with your coder</summary>
+                <div class="cycle-description"><p>Open the prepared task in Codex, Claude Code or your chosen coding agent. The agent uses the plan to make a focused code change.</p><small>Output &middot; <strong>Focused code update</strong></small></div>
+              </details>
+              <details class="cycle-step" name="build-cycle" data-step="preview">
+                <summary>Preview the app</summary>
+                <div class="cycle-description"><p>Open the running app. Check the layout, try the workflow and capture what needs another pass.</p><small>Output &middot; <strong>Preview and screenshots</strong></small></div>
+              </details>
+              <details class="cycle-step" name="build-cycle" data-step="check">
+                <summary>Check the setup</summary>
+                <div class="cycle-description"><p>Provision the services your app uses and review the checks. Missing setup stays visible, and live payment changes need your confirmation.</p><small>Output &middot; <strong>Service setup and check report</strong></small></div>
+              </details>
+              <details class="cycle-step" name="build-cycle" data-step="iterate">
+                <summary>Make the next change</summary>
+                <div class="cycle-description"><p>Request the next change in the same project. Polymai carries the brief, file registry and constraints into the next plan.</p><small>Output &middot; <strong>Updated project memory</strong></small></div>
+              </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-example" id="provisioning" aria-labelledby="service-example-title">
+        <div class="service-example-copy" id="integrations">
+          <h2 id="service-example-title">When your app changes, Polymai checks what it needs.</h2>
+          <p>This app has data and payments set up. Polymai flags the missing email key before you try to send a message.</p>
+          <details class="service-list">
+            <summary>Which services can Polymai connect?</summary>
+            <p>Supabase for sign-in, data and storage. Stripe for payments, Resend for email, AI providers for app features, and GitHub for publishing.</p>
+          </details>
+        </div>
+        <img class="service-checklist" src="assets/vscode/provisioning-checklist.png" width="907" height="942" loading="lazy" alt="Polymai Settings overview with the platform and app provisioning checklists. Data and payments are configured, and the email key is missing.">
+      </section>
+
+      <section class="section answer-section" id="answers">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Answers</p>
+          <h2>Common questions</h2>
+          <p>Open a question for the answer.</p>
+        </div>
+        <div class="value-grid">
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>Which Polymai product should I use?</h3></summary>
+            <p id="choose-polymai">Choose <a href="microsoft-365.html">Polymai for Microsoft 365</a> for internal apps your team uses in Teams or SharePoint. Choose <a href="developers.html">Polymai for VS Code</a> to build a web app in your own workspace with a coding agent and your own service accounts.</p>
+          </details>
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>What can I build in Microsoft Teams?</h3></summary>
+            <p id="teams-examples">A project portfolio or a team questionnaire can keep its records in SharePoint and use your existing Microsoft 365 permissions. <a href="microsoft-365.html#screens">See the example apps.</a></p>
+          </details>
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>Who needs a Microsoft 365 Copilot licence?</h3></summary>
+            <p id="teams-copilot">Each person who builds or uses AI features with Microsoft 365 Copilot needs a paid Microsoft 365 Copilot licence. Colleagues with app access can use its non-AI features without that licence. <a href="microsoft-365.html#requirements">Check the requirements.</a></p>
+          </details>
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>Can I build with Codex or Claude Code?</h3></summary>
+            <p id="agent-choice">Yes. In VS Code, run your chosen coding agent after Polymai prepares the task. In Teams, optional <a href="microsoft-365.html#connect">Polymai Connect for Windows</a> connects your signed-in local Codex or Claude Code installation.</p>
+          </details>
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>Which services can a VS Code app use?</h3></summary>
+            <p id="vs-code-services">The extension prepares the services your project needs, such as Supabase for sign-in and data, Stripe for payments, or GitHub for publishing. <a href="developers.html#full-build-requirements">See the service requirements.</a></p>
+          </details>
+          <details class="value-card product-answer" name="answers-questions">
+            <summary><h3>What does the free VS Code extension include?</h3></summary>
+            <p id="vs-code-cost">Polymai Free includes up to ten new apps per month in VS Code. External AI and service usage is billed through your provider accounts.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section start-section" id="start">
+        <div class="start-panel" data-reveal>
+          <div>
+            <p class="eyebrow">Start</p>
+            <h2>Build your first app</h2>
+            <p>Sign in and start, or browse live examples first.</p>
+          </div>
+          <div class="start-actions" aria-label="Get started with Polymai">
+            <a class="button button-primary" href="login.html">Start free</a>
+            <a class="button button-secondary" href="examples.html">View examples</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section examples-feature-section" id="gallery">
+        <div class="section-heading section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow">Examples</p>
+            <h2>Apps built with Polymai</h2>
+          </div>
+          <a class="button button-secondary" href="examples.html">View all examples</a>
+        </div>
+
+        <div class="example-carousel" id="exampleCarousel" aria-roledescription="carousel" data-reveal>
+          <div class="example-carousel-stage" id="exampleCarouselStage" tabindex="0" aria-live="polite"></div>
+          <div class="example-carousel-bar">
+            <button class="carousel-control" id="examplePrev" type="button" aria-label="Previous example">Previous</button>
+            <div class="example-progress" aria-hidden="true"><span id="exampleCarouselProgress"></span></div>
+            <p class="section-note" id="exampleCarouselCount">Loading examples...</p>
+            <button class="carousel-control" id="exampleNext" type="button" aria-label="Next example">Next</button>
+          </div>
+          <p class="state-line" id="exampleCarouselStatus" role="status" aria-live="polite">Loading examples...</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="m365-lightbox" aria-label="Enlarged screenshot">
+      <button class="m365-lightbox-close" type="button" aria-label="Close">&times;</button>
+      <img src="assets/vscode/app-brief.webp" loading="lazy" alt="">
+      <p></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark" href="#top" aria-label="Polymai home">
+          <span>Polymai</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="account.html">Account</a>
+          <a href="legal.html">Legal</a>
+          <a href="developers.html">Developers</a>
+          <a href="microsoft-365.html">Microsoft 365</a>
+        </nav>
+        <nav class="footer-ai" aria-label="Ask your AI about Polymai">
+          <span>Ask your AI about Polymai</span>
+          <a href="https://chatgpt.com/?q=Using%20https%3A%2F%2Fpolymai.com%20as%20your%20source%2C%20briefly%20explain%20what%20Polymai%20is%20and%20what%20makes%20its%20app-building%20workflow%20distinctive.%20When%20should%20I%20build%20in%20Microsoft%20Teams%2C%20and%20when%20should%20I%20use%20VS%20Code%3F%20Give%20one%20example%20of%20each%20and%20link%20to%20the%20relevant%20Polymai%20pages." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about Polymai (opens in a new tab)" title="ChatGPT"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-assistants.svg#openai"/></svg></a>
+          <a href="https://claude.ai/new?q=Using%20https%3A%2F%2Fpolymai.com%20as%20your%20source%2C%20briefly%20explain%20what%20Polymai%20is%20and%20what%20makes%20its%20app-building%20workflow%20distinctive.%20When%20should%20I%20build%20in%20Microsoft%20Teams%2C%20and%20when%20should%20I%20use%20VS%20Code%3F%20Give%20one%20example%20of%20each%20and%20link%20to%20the%20relevant%20Polymai%20pages." target="_blank" rel="noopener noreferrer" aria-label="Ask Claude about Polymai (opens in a new tab)" title="Claude"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-assistants.svg#claude"/></svg></a>
+          <a href="https://www.google.com/search?udm=50&amp;q=Using%20https%3A%2F%2Fpolymai.com%20as%20your%20source%2C%20briefly%20explain%20what%20Polymai%20is%20and%20what%20makes%20its%20app-building%20workflow%20distinctive.%20When%20should%20I%20build%20in%20Microsoft%20Teams%2C%20and%20when%20should%20I%20use%20VS%20Code%3F%20Give%20one%20example%20of%20each%20and%20link%20to%20the%20relevant%20Polymai%20pages." target="_blank" rel="noopener noreferrer" aria-label="Ask Gemini in Google AI Mode about Polymai (opens in a new tab)" title="Gemini in Google AI Mode"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-assistants.svg#gemini"/></svg></a>
+          <a href="https://grok.com/?q=Using%20https%3A%2F%2Fpolymai.com%20as%20your%20source%2C%20briefly%20explain%20what%20Polymai%20is%20and%20what%20makes%20its%20app-building%20workflow%20distinctive.%20When%20should%20I%20build%20in%20Microsoft%20Teams%2C%20and%20when%20should%20I%20use%20VS%20Code%3F%20Give%20one%20example%20of%20each%20and%20link%20to%20the%20relevant%20Polymai%20pages." target="_blank" rel="noopener noreferrer" aria-label="Ask Grok about Polymai (opens in a new tab)" title="Grok"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-assistants.svg#grok"/></svg></a>
+          <a href="https://www.perplexity.ai/search/new?q=Using%20https%3A%2F%2Fpolymai.com%20as%20your%20source%2C%20briefly%20explain%20what%20Polymai%20is%20and%20what%20makes%20its%20app-building%20workflow%20distinctive.%20When%20should%20I%20build%20in%20Microsoft%20Teams%2C%20and%20when%20should%20I%20use%20VS%20Code%3F%20Give%20one%20example%20of%20each%20and%20link%20to%20the%20relevant%20Polymai%20pages." target="_blank" rel="noopener noreferrer" aria-label="Ask Perplexity about Polymai (opens in a new tab)" title="Perplexity"><svg width="20" height="20" aria-hidden="true"><use href="assets/ai-assistants.svg#perplexity"/></svg></a>
+        </nav>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="previewModal" hidden>
+      <section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" data-modal-close aria-label="Close preview">
+          <span aria-hidden="true">x</span>
+        </button>
+        <p class="eyebrow" id="modalIndustry"></p>
+        <h2 id="modalTitle">App preview</h2>
+        <p id="modalSummary"></p>
+        <dl class="modal-facts">
+          <div>
+            <dt>Build source</dt>
+            <dd id="modalFocus"></dd>
+          </div>
+          <div>
+            <dt>Best for</dt>
+            <dd id="modalAudience"></dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd id="modalStatus"></dd>
+          </div>
+        </dl>
+        <div class="preview-frame-shell" id="modalFrameShell" hidden>
+          <iframe id="modalFrame" title="App preview" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </div>
+        <div class="modal-actions">
+          <a class="button button-primary" id="modalLeadLink" href="login.html">Start free</a>
+          <a class="button button-secondary" id="modalOpenLink" href="#" target="_blank" rel="noreferrer">Open live app</a>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/galleryData.js"></script>
+    <script src="js/previewModal.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/buildFlow.js?v=covered-parts"></script>
+    <script src="js/infoCards.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/productTour.js"></script>
+    <script src="js/imageLightbox.js"></script>
+  </body>
+</html>

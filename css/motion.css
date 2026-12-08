@@ -1,0 +1,98 @@
+.example-feature-preview,
+.gallery-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.example-feature-preview::after,
+.gallery-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gallery-preview::after {
+  background: linear-gradient(var(--sheen-angle, 115deg), transparent 0 48%, rgba(255, 255, 255, 0.24) 50%, transparent 52% 100%);
+  transform: translate3d(var(--sheen-start-x, -120%), var(--sheen-start-y, 0), 0);
+  animation: previewSheen var(--sheen-duration, 18s) ease-in-out var(--sheen-delay, 0s) infinite;
+}
+
+.example-feature-preview::after {
+  z-index: 2;
+  background: linear-gradient(var(--sheen-angle, 115deg), transparent 0 48%, rgba(255, 255, 255, 0.28) 50%, transparent 52% 100%);
+  transform: translate3d(var(--sheen-start-x, -120%), var(--sheen-start-y, 0), 0);
+  animation: previewSheen var(--sheen-duration, 17s) ease-in-out var(--sheen-delay, 0s) infinite;
+}
+
+.example-carousel.is-next .example-feature-card {
+  animation: exampleCardNext 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.example-carousel.is-prev .example-feature-card {
+  animation: exampleCardPrev 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.gallery-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.gallery-card:hover {
+  border-color: rgba(15, 143, 104, 0.34);
+  box-shadow: 0 18px 45px rgba(17, 20, 18, 0.09);
+  transform: translateY(-3px);
+}
+
+.gallery-card:hover .gallery-preview iframe {
+  transform: scale(0.255);
+}
+
+@keyframes previewSheen {
+  0%,
+  64% {
+    transform: translate3d(var(--sheen-start-x, -120%), var(--sheen-start-y, 0), 0);
+  }
+  80%,
+  100% {
+    transform: translate3d(var(--sheen-end-x, 120%), var(--sheen-end-y, 0), 0);
+  }
+}
+
+@keyframes exampleCardNext {
+  from {
+    opacity: 0;
+    transform: translate3d(80px, 16px, 0) rotate(calc(var(--feature-tilt) + 4deg)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--feature-tilt)) scale(1);
+  }
+}
+
+@keyframes exampleCardPrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-80px, 16px, 0) rotate(calc(var(--feature-tilt) - 4deg)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--feature-tilt)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example-feature-preview::after,
+  .gallery-preview::after {
+    animation: none !important;
+  }
+
+  .example-carousel.is-next .example-feature-card,
+  .example-carousel.is-prev .example-feature-card {
+    animation: none !important;
+  }
+
+  .gallery-card,
+  .gallery-card:hover .gallery-preview iframe {
+    transition: none !important;
+  }
+}
