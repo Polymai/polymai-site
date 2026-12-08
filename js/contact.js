@@ -145,7 +145,10 @@
       answer.value = "";
       previousPayload = undefined;
       status.classList.add("is-success");
-      status.textContent = accountPanel ? "Case sent. We’ll reply by email." : "Message sent. We will reply to " + enquiry.email + ".";
+      const linked = result.saved && session?.user?.email_confirmed_at &&
+        session.user.email.toLowerCase() === enquiry.email.toLowerCase();
+      status.textContent = linked ? "Case sent. Open it in Messages to read or reply."
+        : "Message sent. We will reply to " + enquiry.email + ".";
       if (enquiry.sendCopy) status.append(result.copySent ? " A copy was sent to your email." : " We could not confirm your email copy.");
       if (result.saved && accountPanel) {
         showComposer(false);

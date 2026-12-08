@@ -3,6 +3,108 @@
   const qs = id => document.getElementById(id);
   const setText = (id, value) => { qs(id).textContent = value; };
 
+  function element(tag, value) {
+    const node = document.createElement(tag);
+    if (value) node.textContent = value;
+    return node;
+  }
+
+  function attachThread(entry, caseId) {
+    const thread = element("div");
+    thread.className = "case-thread";
+    const list = element("div");
+    const status = element("p");
+    status.setAttribute("role", "status");
+    const refresh = element("button", "Refresh replies");
+    const older = element("button", "Show earlier replies");
+    const form = element("form");
+    const label = element("label", "Your reply");
+    const input = element("textarea");
+    const submit = element("button", "Send reply");
+    input.required = true;
+    input.maxLength = 3000;
+    input.rows = 3;
+    label.append(input);
+    submit.type = "submit";
+    refresh.type = older.type = "button";
+    refresh.className = older.className = "button button-secondary";
+    submit.className = "button button-primary";
+    form.append(label, submit);
+    form.hidden = older.hidden = true;
+    thread.append(older, list, status, form, refresh);
+    entry.append(thread);
+    const history = new Map();
+    let loaded = false;
+    let pending = null;
+    let busy = false;
+
+    async function call(action, payload) {
+      const token = await root.auth.getAccessToken();
+      if (!token) throw new Error("sign-in-required");
+      return root.api.callFunction("app684-case-threads", Object.assign({action, caseId}, payload), {
+        headers: { Authorization: "Bearer " + token }
+      });
+    }
+    function render() {
+      list.replaceChildren();
+      const items = Array.from(history.values()).sort((a,b) => Date.parse(a.created_at)-Date.parse(b.created_at) || a.seq-b.seq);
+      for (const msg of items) {
+        const article = element("article");
+        const byline = element("strong", msg.sender === "polymai" ? "Polymai" : "You");
+        const time = element("time", new Date(msg.created_at).toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"}));
+        time.dateTime = msg.created_at;
+        article.append(byline, time, element("p", msg.body));
+        if (msg.delivery === "unconfirmed") article.append(element("small", "Saved to this case. Email delivery could not be confirmed."));
+        if (msg.delivery === "sending" || msg.delivery === "queued") article.append(element("small", "Saved · Email notification pending"));
+        list.append(article);
+      }
+    }
+    async function fetchPage(before) {
+      const page = await call("read", {before});
+      page.messages.forEach(msg => history.set(msg.seq, msg));
+      older.hidden = !page.hasMore;
+      form.hidden = !page.emailLinked;
+      render();
+      status.textContent = page.emailLinked
+        ? (history.size ? "" : "Replies will appear here.")
+        : "Continue this case by email. The reply address differs from your verified account email.";
+      loaded = true;
+    }
+    async function load(append) {
+      if (busy) return;
+      busy = refresh.disabled = older.disabled = true;
+      try {
+        const before = append && history.size ? Math.min(...history.keys()) : undefined;
+        if (!append) history.clear();
+        await fetchPage(before);
+      } catch {
+        status.textContent = "Could not load replies. Select Refresh replies to try again.";
+      } finally { busy = refresh.disabled = older.disabled = false; }
+    }
+    refresh.addEventListener("click", () => load(false));
+    older.addEventListener("click", () => load(true));
+    entry.addEventListener("toggle", () => { if (entry.open && !loaded) load(false); });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const body = input.value.trim();
+      if (!body || submit.disabled || busy) return;
+      if (!pending || pending.body !== body) pending = {body, requestId:crypto.randomUUID()};
+      busy = submit.disabled = refresh.disabled = older.disabled = input.readOnly = true;
+      try {
+        await call("reply", pending);
+        pending = null;
+        input.value = "";
+        try {
+          await fetchPage();
+          status.textContent = "Reply saved.";
+        } catch { status.textContent = "Reply saved. Refresh replies to see it."; }
+      } catch (error) {
+        status.textContent = error.status === 429 ? "Please wait a few minutes before sending another reply."
+          : "Could not confirm your reply. Try sending it again.";
+      } finally { busy = submit.disabled = refresh.disabled = older.disabled = input.readOnly = false; }
+    });
+  }
+
   async function init() {
     const status = qs("contactHistoryStatus");
     let session;
@@ -48,6 +150,7 @@
           const sender = document.createElement("small");
           sender.textContent = "From " + item.reply_email;
           entry.append(title, sender, body);
+          attachThread(entry, item.id);
           historyList.append(entry);
         }
         setText("contactHistoryStatus", historyList.childElementCount ? "" : "You haven’t sent any cases yet.");
