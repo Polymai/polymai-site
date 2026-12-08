@@ -20,10 +20,9 @@
 <label class="field"><span id="contactCheck">Quick check</span>
   <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
 </label>
-<label class="contact-copy"><input type="checkbox" name="sendCopy"> Email me a copy</label>
 <p class="field-hint"><span id="contactPrivacy">We use your email to reply to this enquiry.</span> <a class="contact-link" href="legal.html#privacy">Privacy notice</a></p>
 <button type="submit" class="button button-primary" disabled>Send message</button>`);
-  const { topic, email, message, answer, website, sendCopy } = form.elements;
+  const { topic, email, message, answer, website } = form.elements;
   const button = form.querySelector("button");
   const status = document.getElementById("contactStatus");
   function showSendError(error, enquiry) {
@@ -114,7 +113,7 @@
       answer.setCustomValidity("");
       return;
     }
-    const enquiry = { topic: topic.value, email: email.value.trim(), message: message.value.trim(), sendCopy: sendCopy.checked };
+    const enquiry = { topic: topic.value, email: email.value.trim(), message: message.value.trim() };
     if (!enquiry.message) {
       message.setCustomValidity("Enter your message.");
       message.reportValidity();
@@ -149,7 +148,6 @@
         session.user.email.toLowerCase() === enquiry.email.toLowerCase();
       status.textContent = linked ? "Case sent. Open it in Messages to read or reply."
         : "Message sent. We will reply to " + enquiry.email + ".";
-      if (enquiry.sendCopy) status.append(result.copySent ? " A copy was sent to your email." : " We could not confirm your email copy.");
       if (result.saved && accountPanel) {
         showComposer(false);
         newCase.focus({ preventScroll: true });
