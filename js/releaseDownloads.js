@@ -1,18 +1,21 @@
 (function () {
   const root = window.Polymai;
   const releaseBucket = "app684-teams-releases";
-  const releases = {
-    teams: {
-      folder: "1.0.224",
-      filename: "polymai-m365.sppkg",
-      sha256: "935e197ecb660bb4fbfa4e487db13bb5334dd1ac595f76a9cc4720d9b1bf9a9f",
-    },
-    connect: {
-      folder: "1.0.224",
-      filename: "Polymai-Connect-2.3.3-windows-x64.zip",
-      sha256: "afef8ade194e235e4db4f045c964158c604170d0c5aade307c0304b20d4bfba3",
-    },
-  };
+  async function currentPackages() {
+    const { data, error } = await root.auth.getClient().rpc("app684_current_m365_release");
+    if (error || !data) throw new Error("The current downloads could not be loaded. Please try again.");
+    const version = /^\d+\.\d+\.\d+$/;
+    const digest = /^[a-f0-9]{64}$/;
+    if (!version.test(data.teams_version) || !version.test(data.connect_version) ||
+        !digest.test(data.teams_sha256) || !digest.test(data.connect_sha256)) {
+      throw new Error("Invalid release details. Please try again.");
+    }
+    const folder = data.teams_version;
+    return {
+      teams: { version: folder, folder, filename: "polymai-m365.sppkg", sha256: data.teams_sha256 },
+      connect: { version: data.connect_version, folder, filename: "Polymai-Connect-" + data.connect_version + "-windows-x64.zip", sha256: data.connect_sha256 },
+    };
+  }
 
   async function recordDownload(sha256) {
     try {
@@ -30,15 +33,26 @@
     const buttons = document.querySelectorAll("#teams-downloads [data-release]");
     const status = document.getElementById("releaseStatus");
 
+    if (!buttons.length) return;
+    function showVersions(packages) {
+      document.querySelectorAll("[data-package-version]").forEach((label) => {
+        label.textContent = packages[label.dataset.packageVersion].version;
+      });
+    }
+    currentPackages().then(showVersions).catch((error) => { status.textContent = error.message; });
+
     async function download(button) {
-      const file = releases[button.dataset.release];
       buttons.forEach((item) => { item.disabled = true; });
-      status.textContent = "Downloading and verifying " + file.filename + "…";
+      status.textContent = "Checking the current release…";
       try {
         if (!await root.auth.getAccessToken()) {
           window.location.assign(root.auth.pageUrl("login.html"));
           return;
         }
+        const packages = await currentPackages();
+        showVersions(packages);
+        const file = packages[button.dataset.release];
+        status.textContent = "Downloading and verifying " + file.filename + "…";
         const { data, error } = await root.auth.getClient().storage
           .from(releaseBucket).download(file.folder + "/" + file.filename);
         if (error || !data) throw new Error("The release file is unavailable. Try again or contact info@polymai.com.");
