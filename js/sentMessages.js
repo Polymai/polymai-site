@@ -9,10 +9,34 @@
     return node;
   }
 
-  function attachThread(entry, caseId) {
+  const isPending = msg => msg.delivery === "sending" || msg.delivery === "queued";
+
+  function messageBubble(msg) {
+    const bubble = element("article");
+    const support = msg.sender === "polymai";
+    bubble.className = "case-bubble " + (support ? "from-support" : "from-customer");
+    const meta = element("div");
+    meta.className = "case-bubble-meta";
+    const time = element("time", new Date(msg.created_at).toLocaleString(undefined, {dateStyle:"medium", timeStyle:"short"}));
+    time.dateTime = msg.created_at;
+    meta.append(element("strong", support ? "Polymai" : "You"), time);
+    if (msg.source === "email") meta.append(element("span", "via email"));
+    bubble.append(meta, element("p", msg.body));
+    if (msg.replyAddress) bubble.append(element("small", "Reply address: " + msg.replyAddress));
+    if (isPending(msg)) bubble.append(element("small", "Saved · Email notification pending"));
+    if (msg.delivery === "sent") bubble.append(element("small", "Email notification sent to Polymai"));
+    if (msg.delivery === "unconfirmed") bubble.append(element("small", "Saved to this case. Email delivery could not be confirmed."));
+    return bubble;
+  }
+
+  function attachThread(entry, item, accountEmail) {
+    const caseId = item.id;
     const thread = element("div");
     thread.className = "case-thread";
     const list = element("div");
+    list.className = "case-replies";
+    const opening = messageBubble({ sender: "customer", body: item.message, created_at: item.created_at,
+      replyAddress: item.reply_email?.toLowerCase() !== accountEmail?.toLowerCase() ? item.reply_email : "" });
     const status = element("p");
     status.setAttribute("role", "status");
     const refresh = element("button", "Refresh replies");
@@ -31,7 +55,7 @@
     submit.className = "button button-primary";
     form.append(label, submit);
     form.hidden = older.hidden = true;
-    thread.append(older, list, status, form, refresh);
+    thread.append(opening, older, list, status, form, refresh);
     entry.append(thread);
     const history = new Map();
     let loaded = false;
@@ -39,7 +63,7 @@
     let busy = false;
     let deliveryTimer;
     let checkingDelivery = false;
-    const isPending = msg => msg.delivery === "sending" || msg.delivery === "queued";
+
 
     function scheduleDeliveryCheck() {
       clearTimeout(deliveryTimer);
@@ -83,17 +107,7 @@
     function render() {
       list.replaceChildren();
       const items = Array.from(history.values()).sort((a,b) => Date.parse(a.created_at)-Date.parse(b.created_at) || a.seq-b.seq);
-      for (const msg of items) {
-        const article = element("article");
-        const byline = element("strong", msg.sender === "polymai" ? "Polymai" : "You");
-        const time = element("time", new Date(msg.created_at).toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"}));
-        time.dateTime = msg.created_at;
-        article.append(byline, time, element("p", msg.body));
-        if (msg.delivery === "unconfirmed") article.append(element("small", "Saved to this case. Email delivery could not be confirmed."));
-        if (msg.delivery === "sent") article.append(element("small", "Email notification sent to Polymai"));
-        if (isPending(msg)) article.append(element("small", "Saved · Email notification pending"));
-        list.append(article);
-      }
+      for (const msg of items) list.append(messageBubble(msg));
     }
     async function fetchPage(before) {
       const page = await call("read", {before});
@@ -185,12 +199,8 @@
           excerpt.className = "case-excerpt";
           excerpt.textContent = item.message;
           title.append(subject, date, excerpt);
-          const body = document.createElement("p");
-          body.textContent = item.message;
-          const sender = document.createElement("small");
-          sender.textContent = "From " + item.reply_email;
-          entry.append(title, sender, body);
-          attachThread(entry, item.id);
+          entry.append(title);
+          attachThread(entry, item, session.user.email);
           historyList.append(entry);
         }
         setText("contactHistoryStatus", historyList.childElementCount ? "" : "You haven’t sent any cases yet.");
