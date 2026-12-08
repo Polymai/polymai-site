@@ -50,13 +50,36 @@
   .cycle-step[open] .cycle-description { animation: cycle-in .24s ease-out; }
   @keyframes cycle-in { from { opacity: .4; transform: translateY(3px); } }
 }
+.cycle-progress { display: none; }
 @media (max-width: 700px) {
   .workflow-spread { grid-template-columns: 1fr; align-content: center; gap: 19px; padding: 22px clamp(18px, 5vw, 34px); }
   .cycle-board { width: min(90%, 26svh, 260px); }
   .cycle-caption { margin: 10px 0 0; font-size: .84rem; }
   .cycle-copy h2 { font-size: 1.72rem; max-width: none; margin-bottom: 8px; }
   .cycle-step summary { padding: 5px 0; }
-  .cycle-description p { font-size: .94rem; line-height: 1.45; }
+  .cycle-description p { font-size: .875rem; line-height: 1.5; }
+  .workflow-story.is-ready .workflow-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+    padding: 1rem max(1rem, 5vw);
+    align-content: center;
+  }
+  .workflow-story.is-pinned::after { height: calc(var(--flow-steps) * 50svh); }
+  .is-ready .cycle-copy { display: contents; }
+  .is-ready .cycle-copy h2 { grid-row: 1; max-width: 19ch; margin: 0; font-size: clamp(1.45rem, 6vw, 1.85rem); }
+  .is-ready .cycle-visual { grid-row: 2; }
+  .is-ready .cycle-board { width: min(100%, 55svh, 29rem); }
+  .is-ready .cycle-stack { overflow: hidden; }
+  .is-ready .cycle-caption { margin: .15rem 0 .45rem; font-size: .8125rem; color: var(--ink-soft); }
+  .cycle-progress { grid-row: 3; display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  .cycle-progress span { margin-right: auto; font-size: .8125rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .cycle-progress button { display: grid; place-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; min-width: clamp(34px, 11vw, 44px); min-height: 44px; }
+  .cycle-progress button::before { content: ""; width: .45rem; height: .45rem; border-radius: 1rem; background: var(--line-strong); }
+  .cycle-progress button[aria-pressed="true"]::before { width: 1.05rem; background: var(--accent-strong); }
+  .is-ready .cycle-step { grid-row: 4; border: 0; min-height: 7rem; }
+  .is-ready .cycle-step:not([open]) { display: none; }
+  .is-ready .cycle-step summary { padding: 0; min-height: 0; font-size: 1.125rem; }
+  .is-ready .cycle-description { padding: .35rem 0 0; }
 }
 
 
@@ -66,6 +89,12 @@
 .workflow-story [data-step="preview"] { --step-accent:#9a6812; --step-tint:#efc06d; }
 .workflow-story [data-step="check"] { --step-accent:#a84f32; --step-tint:#efa188; }
 .workflow-story [data-step="iterate"] { --step-accent:#527f2b; --step-tint:#a8d77a; }
+
+@media (max-width: 700px) and (max-height: 650px) {
+  .workflow-story.is-ready .workflow-spread { gap: .25rem; padding-block: .6rem; }
+  .is-ready .cycle-board { width: min(94%, 44svh); }
+  .is-ready .cycle-step { min-height: 5.75rem; }
+}
 
 @media (min-width: 701px) and (max-height: 700px) {
   .workflow-spread { padding-block: 14px; }

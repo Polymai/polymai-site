@@ -28,6 +28,25 @@
     const parts = layers.map(layer => layer.querySelector(".iso-parts"));
     const landingCover = story.querySelector("#flow-landing-cover use");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 700px)");
+    const svg = board.closest("svg");
+    const desktopViewBox = svg.getAttribute("viewBox");
+    const progress = document.createElement("div");
+    progress.className = "cycle-progress";
+    progress.setAttribute("role", "group");
+    progress.setAttribute("aria-label", "Build steps");
+    const count = document.createElement("span");
+    progress.append(count);
+    const markers = headings.map((heading, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", "Step " + (i + 1) + ": " + heading.textContent.trim());
+      button.addEventListener("click", () => choose(i));
+      progress.append(button);
+      return button;
+    });
+    steps[0].before(progress);
+    story.style.setProperty("--flow-steps", steps.length);
     const arrivalEnd = 0.54;
     function draw(index, fraction, entry) {
       // Travel horizontally at hover height, then descend with the plate centred.
@@ -69,12 +88,14 @@
         else if (i < index) parts[i].setAttribute("clip-path", "url(#flow-covered-parts)");
         else parts[i].removeAttribute("clip-path");
         step.open = i === index;
+        markers[i].setAttribute("aria-pressed", String(i === index));
         layers[i].classList.toggle("is-active", i === index);
         layers[i].setAttribute("aria-pressed", String(i === index));
         layers[i].setAttribute("display", i <= index ? "inline" : "none");
         layers[i].setAttribute("tabindex", i <= index ? "0" : "-1");
       });
       caption.querySelector("strong").textContent = steps[index].querySelector("small strong").textContent;
+      count.textContent = "Step " + (index + 1) + " of " + steps.length;
       story.dataset.activeFlow = steps[index].dataset.step;
     }
     function geometry() {
@@ -96,7 +117,8 @@
       if (stride <= 0) return;
       const position = Math.max(0, Math.min(steps.length, distance / stride));
       const index = Math.min(steps.length - 1, Math.floor(position));
-      const fraction = position - index;
+      const elapsed = position - index;
+      const fraction = mobile.matches ? Math.min(1, elapsed / 0.8) : elapsed;
       // Slide the first plate in as the section comes into view, so a direct anchor shows it docked.
       const approach = Math.max(0, Math.min(1, 1 + distance / (spread.offsetHeight * 0.55)));
       select(index, fraction, index === 0 ? approach : Math.min(1, fraction / arrivalEnd));
@@ -147,6 +169,7 @@
         cancelAnimationFrame(playback);
         playback = 0;
       }
+      svg.setAttribute("viewBox", mobile.matches ? "30 62 460 405" : desktopViewBox);
       const header = document.querySelector("[data-nav-header]");
       const available = window.innerHeight - (header?.offsetHeight || 0);
       story.classList.toggle("is-pinned", spread.offsetHeight <= available + 1 &&
@@ -161,6 +184,7 @@
     window.addEventListener("scroll", queueScroll, { passive: true });
     window.addEventListener("resize", fit);
     window.addEventListener("pageshow", fit);
+    mobile.addEventListener("change", fit);
     reducedMotion.addEventListener("change", fit);
   }
   app.buildFlow = { initBuildFlow };
