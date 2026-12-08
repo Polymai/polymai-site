@@ -59,17 +59,19 @@
       // rear contour progressively occludes tall panels that would project behind it.
       landingCover.setAttribute("y", String(-31 - 200 * (1 - landed)));
       const level = index === 0 ? 0 : index - 1 + landed;
+      const hoverHeight = mobile.matches ? 24 : 62;
       layers.slice(0, index + 1).forEach((layer, i) => {
         const incoming = i === index && !waitingForEntry;
         const x = incoming ? -520 * (1 - slide) ** 2 : 0;
-        const y = 157 + level * 14 - i * 31 - (incoming ? 62 * (1 - landed) : 0);
+        const y = 157 + level * 14 - i * 31 - (incoming ? hoverHeight * (1 - landed) : 0);
         layer.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       });
       const assembly = Math.max(0, (fraction - arrivalEnd) / (1 - arrivalEnd));
       scenes[index].forEach(({ node, wave }) => {
         const time = Math.max(0, Math.min(1, (assembly - wave * 0.48) / 0.48));
         const raised = wave < 0.15 ? 0 : (1 - time * time * (3 - 2 * time));
-        node.setAttribute("transform", `translate(0 ${(-raised * (36 + wave * 82)).toFixed(2)})`);
+        const lift = (36 + wave * 82) * (mobile.matches ? 0.35 : 1);
+        node.setAttribute("transform", `translate(0 ${(-raised * lift).toFixed(2)})`);
       });
     }
     let current = -1;
@@ -169,7 +171,7 @@
         cancelAnimationFrame(playback);
         playback = 0;
       }
-      svg.setAttribute("viewBox", mobile.matches ? "30 62 460 405" : desktopViewBox);
+      svg.setAttribute("viewBox", mobile.matches ? "30 16 460 451" : desktopViewBox);
       const header = document.querySelector("[data-nav-header]");
       const available = window.innerHeight - (header?.offsetHeight || 0);
       story.classList.toggle("is-pinned", spread.offsetHeight <= available + 1 &&
