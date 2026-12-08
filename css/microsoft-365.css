@@ -448,12 +448,7 @@
   .recorded-workspace {
     --pin-top: var(--header-height);
     --step-distance: clamp(130px, 26svh, 225px);
-    --stage-green: color-mix(in srgb, var(--accent) 44%, #092620);
-    background-color: var(--stage-green);
-    background-image:
-      linear-gradient(90deg, #c0f1df0c 1px, transparent 1px),
-      linear-gradient(#c0f1df0c 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-color: color-mix(in srgb, var(--paper) 78%, transparent);
   }
   .tour-ready .recorded-composition {
     width: 100%; padding: 0; height: calc(100svh - var(--pin-top)); overflow: clip;
@@ -461,7 +456,7 @@
   .tour-ready .tour-scene { height: 100%; display: grid; align-items: center; }
   .tour-ready .recorded-window {
     position: relative; justify-self: end; width: calc(60% + 26% * var(--window-entry, 1)); margin: 0;
-    border-radius: .8rem 0 0 .8rem; box-shadow: 0 16px 42px #05251e55;
+    border-radius: .8rem 0 0 .8rem; box-shadow: var(--shadow);
     transform: perspective(900px) rotateY(calc((1 - var(--window-entry, 1)) * -7deg));
     transform-origin: right center;
   }
@@ -476,18 +471,19 @@
   }
   .tour-ready .tour-cards { display: block; inset: 0; container-type: size; }
   .tour-ready .tour-card {
-    position: absolute; top: 50%; left: 5%; width: min(67%, 19rem);
-    padding: .45rem; border: 1px solid var(--line); border-radius: .7rem;
-    box-shadow: 0 8px 26px #03241b40; transform-origin: left bottom;
+    position: absolute; top: 50%; left: 6%; width: min(34%, 132px);
+    padding: 4px; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: var(--shadow); transform-origin: left bottom;
     transform: translate(4%, -94%) scale(.70);
   }
   .tour-ready .tour-card.tour-current { z-index: 1; transform: translate(0, 3%); }
   .tour-ready .tour-card:nth-child(n):not(.in-scene) { transform: translate(-5%, 12%) scale(.96); }
-  .tour-ready .tour-card figcaption { font-size: .75rem; padding: 0 .15rem .3rem; }
-  .tour-ready .tour-card img { width: 100%; height: auto; max-height: 28svh; border-radius: .375rem; }
+  .tour-ready .tour-card figcaption, .tour-static .tour-card figcaption { font-size: 11px; padding: 1px 2px 3px; }
+  .tour-ready .tour-card img, .tour-static .tour-card img { width: 100%; height: auto; max-height: 92px; object-fit: contain; border-radius: 4px; }
   .tour-static .recorded-composition { width: min(92%, 29rem); padding-block: 1.5rem; }
   .tour-static .recorded-window { margin: 0 0 1rem; }
-  .tour-static .tour-cards { grid-template-columns: 1fr; }
+  .tour-static .tour-cards { grid-template-columns: repeat(auto-fit, minmax(100px, 132px)); justify-content: center; gap: 8px; }
+  .tour-static .tour-card { padding: 4px; border-radius: 8px; }
   .tour-static .tour-marker { display: none; }
 }
 @media (max-height: 530px) and (min-width: 701px) {
