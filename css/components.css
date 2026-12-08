@@ -1,3 +1,13 @@
+:root { --control-text: .8125rem; }
+
+button, input, select, textarea, label, nav a,
+[role="menuitem"], [role="option"], [role="combobox"], [role="tab"] {
+  font-size: var(--control-text);
+}
+select option, select optgroup, input::placeholder, textarea::placeholder {
+  font-size: inherit;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -84,7 +94,7 @@
 .site-nav a {
   border-radius: 4px;
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--control-text);
   font-weight: 700;
   padding: 10px 10px;
   transition: background 160ms ease, color 160ms ease;
@@ -108,7 +118,7 @@
   color: var(--ink);
   cursor: pointer;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--control-text);
   font-weight: 800;
   line-height: 1;
   min-height: 40px;
@@ -566,6 +576,7 @@
 }
 
 .button {
+  font-size: var(--control-text);
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -1363,14 +1374,14 @@
   display: grid;
   gap: 7px;
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--control-text);
   font-weight: 800;
 }
 
 .field input,
 .field select,
 .field textarea {
-  font-size: 1rem;
+  font-size: var(--control-text);
   width: 100%;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
@@ -2674,7 +2685,7 @@
   color: var(--ink-soft);
   padding: 10px 12px;
   text-align: left;
-  font-size: 0.92rem;
+  font-size: var(--control-text);
   font-weight: 850;
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
@@ -2709,7 +2720,7 @@
   background: var(--ink);
   color: var(--paper);
   padding: 10px 12px;
-  font-size: 0.9rem;
+  font-size: var(--control-text);
   font-weight: 900;
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
@@ -3415,7 +3426,7 @@
   font-size: 1rem;
 }
 .account-main .button {
-  font-size: 0.875rem;
+  font-size: var(--control-text);
   font-weight: 650;
 }
 .account-hero-panel h1 {
@@ -4175,7 +4186,7 @@
 .footer-links a {
   border-radius: 4px;
   color: var(--ink-soft);
-  font-size: 0.88rem;
+  font-size: var(--control-text);
   font-weight: 800;
   padding: 8px 10px;
   transition: background 160ms ease, color 160ms ease;
@@ -4200,7 +4211,7 @@
 .contact-link:hover, .contact-link:focus-visible { background: var(--surface); box-shadow: inset 0 0 0 1px currentColor; }
 .contact-form { display: grid; gap: 14px; }
 .contact-form > .field { gap: 4px; margin: 0; font-size: .8125rem; font-weight: 500; }
-.contact-form :is(input, select, textarea) { font-family: inherit; font-size: .8125rem; font-weight: 400; line-height: 1.45; }
+.contact-form :is(input, select, textarea) { font-family: inherit; font-size: var(--control-text); font-weight: 400; line-height: 1.45; }
 .contact-form .field-hint, .contact-form .form-status { margin: 0; color: var(--ink-soft); font-size: .75rem; font-weight: 400; line-height: 1.5; }
 .contact-form .field input[name="answer"] { max-width: 7rem; }
 .contact-form .button { justify-self: start; font-size: .8125rem; font-weight: 600; }
@@ -4257,7 +4268,7 @@
   gap: 2px;
   color: var(--ink-soft);
 }
-.footer-ai span { margin-right: 6px; font-size: .88rem; font-weight: 600; }
+.footer-ai span { margin-right: 6px; font-size: var(--control-text); font-weight: 600; }
 @media (max-width: 700px) {
   .footer-ai span { flex-basis: 100%; }
 }
@@ -4637,7 +4648,7 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: .875rem;
+  font-size: var(--control-text);
   font-weight: 650;
 }
 .account-product-tabs a:hover {
@@ -4681,7 +4692,7 @@
   position: absolute; top: calc(100% + 6px); right: 0;
   width: min(250px, calc(100vw - 28px)); padding: 6px; border: 1px solid var(--line);
   border-radius: 12px; background: var(--surface); box-shadow: 0 10px 32px rgb(0 0 0 / 12%);
-  max-height: 65vh; overflow-y: auto; font-size: .875rem; line-height: 1.4;
+  max-height: 65vh; overflow-y: auto; font-size: var(--control-text); line-height: 1.4;
 }
 .account-menu-identity {
   display: grid; gap: 2px; padding: 8px 10px 9px; margin-bottom: 4px;
@@ -4715,7 +4726,7 @@
 @media (max-width: 520px) {
   .account-product-switch { gap: 6px; }
   .account-product-tabs { grid-template-columns: max-content max-content; }
-  .account-product-tabs a { padding-inline: 6px; gap: 4px; font-size: .875rem; white-space: nowrap; }
+  .account-product-tabs a { padding-inline: 6px; gap: 4px; white-space: nowrap; }
 }
 @media (max-width: 22.5em) {
   .account-product-tabs .account-icon { display: none; }
@@ -4723,11 +4734,6 @@
 @media (max-width: 18em) {
   .account-product-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .account-product-tabs a { white-space: normal; overflow-wrap: anywhere; }
-}
-@media (max-width: 940px) {
-  .field :is(input, select, textarea), .contact-form :is(input, select, textarea), .case-thread textarea {
-    font-size: max(16px, 1rem);
-  }
 }
 .account-product-heading {
   justify-content: space-between;
