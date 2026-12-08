@@ -18,7 +18,7 @@
 .m365-hero h1 {
   max-width: 13ch;
   margin: 0;
-  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.2rem, 5.1vw, 4.4rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
@@ -27,7 +27,7 @@
   max-width: 50ch;
   margin: 0;
   color: var(--ink-soft);
-  font-size: clamp(1.08rem, 1.6vw, 1.32rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.5;
 }
 

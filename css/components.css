@@ -4694,8 +4694,17 @@
   display: none;
 }
 @media (max-width: 520px) {
-  .account-product-tabs { display: grid; }
-  .account-product-tabs a { padding-inline: 6px; gap: 7px; font-size: 0.875rem; }
+  .account-product-switch { gap: 6px; }
+  .account-product-tabs { grid-template-columns: max-content max-content; }
+  .account-product-tabs a { padding-inline: 6px; gap: 4px; font-size: .875rem; white-space: nowrap; }
+}
+@media (max-width: 22.5em) {
+  .account-product-tabs .account-icon { display: none; }
+}
+@media (max-width: 940px) {
+  .field :is(input, select, textarea), .contact-form :is(input, select, textarea) {
+    font-size: max(16px, 1rem);
+  }
 }
 .account-product-heading {
   justify-content: space-between;
