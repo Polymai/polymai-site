@@ -1,0 +1,36 @@
+.cookie-banner, .cookie-dialog {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  border-radius: 12px; box-shadow: var(--shadow); font: 14px/1.45 var(--font-sans);
+}
+.cookie-banner {
+  position: fixed; z-index: 1100; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); width: min(840px, calc(100% - 24px)); padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.cookie-banner[hidden], [data-video-choice][hidden], iframe[data-video-src][hidden] { display: none; }
+.cookie-banner h2, .cookie-dialog h2 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
+.cookie-banner p, .cookie-dialog p { margin: 0; color: var(--ink-soft); }
+.cookie-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cookie-actions button, .cookie-media-button {
+  font: 600 13px/1.25 var(--font-sans); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 6px; min-height: 40px; padding: 6px 12px; white-space: nowrap;
+}
+.cookie-actions button:hover, .cookie-media-button:hover { background: var(--surface-strong); }
+.cookie-actions .cookie-customize { border-color: transparent; }
+.cookie-banner .cookie-actions { flex-shrink: 0; }
+.cookie-dialog { width: min(430px, calc(100% - 28px)); max-height: 85svh; padding: 20px; }
+.cookie-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+.cookie-dialog label { display: flex; gap: 10px; align-items: flex-start; margin-block: 14px; cursor: pointer; }
+.cookie-dialog input { flex: none; margin-top: 4px; accent-color: var(--accent-strong); }
+.cookie-dialog strong { display: block; }
+.cookie-dialog .cookie-storage-note { margin: 0 0 14px; font-size: 13px; }
+.cookie-footer { border: 0; background: transparent; color: inherit; padding: 0; font: inherit; }
+.demo-video-frame:has([data-video-choice]:not([hidden])) {
+  display: grid; place-items: center;
+  background: linear-gradient(#0005,#0005), url("../assets/logo72-app-preview.webp") center / cover;
+}
+@media (max-width: 700px) {
+  .cookie-banner { display: grid; gap: 8px; padding: 12px; }
+  .cookie-banner p { font-size: 13px; }
+  .cookie-actions button { padding-inline: 9px; }
+}

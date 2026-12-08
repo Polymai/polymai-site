@@ -200,6 +200,7 @@
   }
 
   function shouldTriggerRefresh(data) {
+    if (!root.cookies?.allows("gallery")) return false;
     if (!config.gallery || !config.gallery.autoRefreshTriggerOnVisit) return false;
     if (!api.callAction || !config.actions || !config.actions.galleryRefresh) return false;
     if (["localhost", "127.0.0.1", ""].includes(window.location.hostname)) return false;
@@ -225,6 +226,7 @@
   }
 
   function readCachedGalleryItems(allowStale) {
+    if (!root.cookies?.allows("gallery")) return null;
     try {
       const raw = localStorage.getItem(cacheKey());
       if (!raw) return null;
@@ -240,6 +242,7 @@
   }
 
   function writeCachedGalleryItems(items) {
+    if (!root.cookies?.allows("gallery")) return;
     try {
       if (!Array.isArray(items) || !items.length) return;
       localStorage.setItem(cacheKey(), JSON.stringify({

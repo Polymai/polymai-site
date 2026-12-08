@@ -55,8 +55,9 @@
     elements.openLink.hidden = !previewUrl;
     elements.openLink.href = previewUrl || "#";
     if (elements.frameShell && elements.frame) {
-      elements.frameShell.hidden = !previewUrl;
-      elements.frame.src = previewUrl || "about:blank";
+      const showFrame = !!previewUrl && root.cookies?.allows("media");
+      elements.frameShell.hidden = !showFrame;
+      elements.frame.src = showFrame ? previewUrl : "about:blank";
       elements.frame.title = item.title ? item.title + " preview" : "App preview";
     }
     elements.backdrop.hidden = false;
@@ -69,6 +70,12 @@
     const elements = getElements();
     if (!elements.backdrop) return;
 
+    window.addEventListener("polymai-cookie-change", () => {
+      if (!elements.backdrop.hidden && !root.cookies?.allows("media")) {
+        elements.frameShell.hidden = true;
+        elements.frame.src = "about:blank";
+      }
+    });
     elements.closeButtons.forEach((button) => button.addEventListener("click", closePreview));
     elements.backdrop.addEventListener("click", (event) => {
       if (event.target === elements.backdrop) closePreview();

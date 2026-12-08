@@ -21,7 +21,7 @@
     frame.title = "Live Polymai.com website";
     frame.loading = "lazy";
     frame.referrerPolicy = "no-referrer";
-    frame.src = "https://polymai.com/?preview=workspace";
+    frame.src = "https://polymai.com/?preview=workspace&v=embedded-permissions";
     preview.append(frame);
     media.append(preview);
 

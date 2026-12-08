@@ -32,6 +32,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="data/supabaseConfig.js"></script>
     <script src="js/config.js"></script>
+    <link rel="stylesheet" href="css/cookieChoices.css">
+    <script src="js/cookieChoices.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css?v=reading-type">
     <link rel="stylesheet" href="css/components.css?v=compact-controls">
@@ -308,8 +310,9 @@
                 <span></span>
               </div>
               <div class="demo-video-frame">
+                <button type="button" class="cookie-media-button" data-video-choice data-cookie-settings>YouTube video settings</button>
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/U-IyycP-5BE"
+                  hidden data-video-src="https://www.youtube-nocookie.com/embed/U-IyycP-5BE"
                   title="Watch Polymai create the Logo72 AI branding SaaS"
                   loading="lazy"
                   referrerpolicy="strict-origin-when-cross-origin"
@@ -674,14 +677,14 @@
 
     <script src="js/api.js"></script>
     <script src="js/navigation.js?v=account-cases"></script>
-    <script src="js/galleryData.js"></script>
-    <script src="js/previewModal.js"></script>
-    <script src="js/gallery.js"></script>
+    <script src="js/galleryData.js?v=permissions"></script>
+    <script src="js/previewModal.js?v=permissions"></script>
+    <script src="js/gallery.js?v=permissions"></script>
     <script src="js/buildFlow.js?v=longer-flight"></script>
     <script src="js/infoCards.js"></script>
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/productTour.js?v=workspace-scene"></script>
+    <script src="js/productTour.js?v=embedded-permissions"></script>
     <script src="js/imageLightbox.js"></script>
   </body>
 </html>

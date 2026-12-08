@@ -94,6 +94,7 @@
       ].join("");
     }
     const title = item.title ? item.title + " miniature preview" : "App miniature preview";
+    if (!root.cookies?.allows("media")) return '<div class="gallery-preview gallery-preview-empty"><button type="button" class="cookie-media-button" data-cookie-settings>Preview settings</button></div>';
     return [
       '<div class="gallery-preview" style="' + getSheenStyle(index) + '" aria-label="' + escapeHtml(title) + '">',
       '  <iframe src="' + escapeHtml(previewUrl) + '" title="' + escapeHtml(title) + '" loading="eager" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts"></iframe>',
@@ -111,6 +112,7 @@
       ].join("");
     }
     const title = item.title ? item.title + " featured preview" : "Featured app preview";
+    if (!root.cookies?.allows("media")) return '<div class="example-feature-preview gallery-preview-empty"><button type="button" class="cookie-media-button" data-cookie-settings>Preview settings</button></div>';
     return [
       '<div class="example-feature-preview" style="' + getSheenStyle(state.carouselIndex) + '" aria-label="' + escapeHtml(title) + '">',
       '  <iframe src="' + escapeHtml(previewUrl) + '" title="' + escapeHtml(title) + '" loading="eager" tabindex="-1" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts"></iframe>',
@@ -164,6 +166,7 @@
   }
 
   function saveFilters() {
+    if (!root.cookies?.allows("gallery")) return;
     try {
       localStorage.setItem(config.storageKey("gallery-filters"), JSON.stringify({ query: state.query, focus: state.focus }));
     } catch (error) {
@@ -172,6 +175,7 @@
   }
 
   function restoreFilters() {
+    if (!root.cookies?.allows("gallery")) return {};
     try {
       const raw = localStorage.getItem(config.storageKey("gallery-filters"));
       return raw ? JSON.parse(raw) : {};
@@ -363,6 +367,7 @@
     const elements = getElements();
     const hasGallerySurface = elements.grid || elements.carouselStage;
     if (!hasGallerySurface || !galleryData.loadGalleryItems) return;
+    window.addEventListener("polymai-cookie-change", () => { renderGallery(); renderCarousel(); });
 
     const restored = restoreFilters();
     state.query = String(restored.query || "");
