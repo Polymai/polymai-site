@@ -455,9 +455,11 @@
   }
   .tour-ready .tour-scene { height: 100%; display: grid; align-items: center; }
   .tour-ready .recorded-window {
-    position: relative; justify-self: end; width: calc(68% + 28% * var(--window-entry, 1)); margin: 0;
+    position: relative; justify-self: end; width: 96%; margin: 0;
     border-radius: .8rem 0 0 .8rem; box-shadow: var(--shadow);
-    transform: perspective(900px) rotateY(calc((1 - var(--window-entry, 1)) * -7deg));
+    /* Scale the complete editor so its embedded site keeps a stable viewport during scroll. */
+    transform: scale(calc(.71 + .29 * var(--window-entry, 1)));
+    will-change: transform;
     transform-origin: right center;
   }
   .tour-ready .recorded-titlebar { padding: .5rem .75rem; }
