@@ -52,21 +52,27 @@
       // Travel horizontally at hover height, then descend with the plate centred.
       const waitingForEntry = index === 0 && entry === 0;
       board.style.visibility = waitingForEntry ? "hidden" : "visible";
-      const slide = Math.min(1, entry / 0.55);
-      const drop = Math.max(0, (entry - 0.60) / 0.40);
+      const slide = Math.min(1, entry / (mobile.matches ? 0.65 : 0.55));
+      const dropStart = mobile.matches ? 0.65 : 0.60;
+      const drop = Math.max(0, (entry - dropStart) / (1 - dropStart));
       const landed = drop * drop * (3 - 2 * drop);
       // Keep the previous scene intact during the slide. As the lid lowers, its
       // rear contour progressively occludes tall panels that would project behind it.
       landingCover.setAttribute("y", String(-31 - 200 * (1 - landed)));
       const level = index === 0 ? 0 : index - 1 + landed;
       const hoverHeight = mobile.matches ? 24 : 62;
-      const slideDistance = mobile.matches ? 44 : 520;
+      const travelLeft = mobile.matches ? 1 - slide * slide * (3 - 2 * slide) : (1 - slide) ** 2;
       layers.slice(0, index + 1).forEach((layer, i) => {
         const incoming = i === index && !waitingForEntry;
-        const x = incoming ? -slideDistance * (1 - slide) ** 2 : 0;
-        layer.style.opacity = mobile.matches && incoming ? Math.min(1, entry / 0.18) : 1;
+        const remaining = incoming ? travelLeft : 0;
+        const x = -(mobile.matches ? 145 : 520) * remaining;
+        // On phones, approach from farther away and grow around the plate centre (260, 108).
+        const scale = mobile.matches ? 1 - 0.5 * remaining : 1;
+        layer.style.opacity = mobile.matches && incoming ? Math.min(1, entry / 0.09) : 1;
         const y = 157 + level * 14 - i * 31 - (incoming ? hoverHeight * (1 - landed) : 0);
-        layer.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        const tx = x + (1 - scale) * 260;
+        const ty = y + (1 - scale) * 108;
+        layer.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale})`);
       });
       const assembly = Math.max(0, (fraction - arrivalEnd) / (1 - arrivalEnd));
       scenes[index].forEach(({ node, wave }) => {
