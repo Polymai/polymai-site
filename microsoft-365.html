@@ -30,13 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="data/supabaseConfig.js"></script>
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/components.css?v=footer-ai">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/microsoft-365.css">
+    <link rel="stylesheet" href="css/microsoft-365.css?v=live-demo">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -201,10 +202,10 @@
         <div class="m365-hero-copy" data-reveal>
           <p class="eyebrow">Polymai for Microsoft 365</p>
           <h1>Internal apps, built in Teams.</h1>
-          <p>Build with Microsoft 365 Copilot and publish to SharePoint. Prefer Codex or Claude Code? Connect it to Teams from your Windows PC.</p>
+          <p>Build with Microsoft 365 Copilot in Teams and publish to SharePoint. Your organisation owns the app data and controls access in its tenant. For Codex or Claude Code on Windows, use <a href="#connect">optional Polymai Connect</a>.</p>
           <div class="m365-hero-actions">
-            <a class="button button-primary" href="account.html#teams-downloads">Get Polymai for Teams</a>
-            <a class="button button-secondary" href="#connect">Explore Polymai Connect</a>
+            <a class="button button-primary" href="contact.html?topic=m365-demo">Book a live demo</a>
+            <a class="button button-secondary" href="account.html#teams-downloads">Get Polymai for Teams</a>
           </div>
         </div>
       </section>
@@ -230,11 +231,22 @@
         </ol>
       </section>
 
+      <section class="section m365-demo-request" id="live-demo" aria-labelledby="demo-heading" tabindex="-1">
+        <div>
+          <h2 id="demo-heading">See a Teams app built live.</h2>
+          <p>Bring a workflow your team uses. See how to build it with Copilot, open it in Teams, and manage its records and permissions in SharePoint.</p>
+        </div>
+        <div>
+          <a class="button button-primary" href="contact.html?topic=m365-demo">Request a demo</a>
+          <p>Include your preferred times and time zone. We will reply by email.</p>
+        </div>
+      </section>
+
       <section class="section m365-connect-section" id="connect" aria-labelledby="connect-heading">
         <div class="m365-connect-copy">
           <p class="eyebrow">Polymai Connect for Windows</p>
           <h2 id="connect-heading">Build with Codex or Claude Code in Teams.</h2>
-          <p>Choose your local coding tool in Polymai and approve the connection on your PC. You can then describe changes and preview the result in Teams.</p>
+          <p>Polymai Connect is optional. Choose your local coding tool in Polymai and approve the connection on your Windows PC. You can then describe changes and preview the result in Teams.</p>
           <a class="button button-secondary" href="account.html#connect-package">Get Connect for Windows</a>
         </div>
         <figure class="m365-shot m365-connect-shot" data-lightbox>
@@ -408,6 +420,7 @@
           <span>Polymai</span>
         </a>
         <nav class="footer-links" aria-label="Footer links">
+          <a href="contact.html">Contact</a>
           <a href="account.html">Account</a>
           <a href="legal.html">Legal</a>
           <a href="developers.html">Developers</a>
@@ -424,7 +437,9 @@
       </div>
     </footer>
 
-    <script src="js/navigation.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/auth.js?v=contact-copies"></script>
+    <script src="js/navigation.js?v=sent-menu"></script>
     <script src="js/infoCards.js"></script>
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>

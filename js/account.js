@@ -130,7 +130,7 @@
     if (!list) return;
     const rows = Array.isArray(tokens) ? tokens : [];
     if (!rows.length) {
-      list.innerHTML = '<div class="account-empty">No extension tokens yet. Create one above and paste it into the VS Code extension.</div>';
+      list.innerHTML = '<div class="account-empty">No connection tokens yet. Create one to register new apps here.</div>';
       return;
     }
     const sorted = rows.slice().sort((a, b) => (a.revoked_at ? 1 : 0) - (b.revoked_at ? 1 : 0));
@@ -259,8 +259,8 @@
     const nameInput = qs("pluginTokenName");
     const createButton = qs("createPluginTokenButton");
     const name = nameInput ? String(nameInput.value || "").trim() : "";
-    setStatus("Creating extension activation token...", "warning");
-    showLoader("Creating activation token", "Preparing a token for one VS Code installation.");
+    setStatus("Creating extension connection token...", "warning");
+    showLoader("Creating connection token", "Preparing a token for one VS Code installation.");
     try {
       if (createButton) createButton.disabled = true;
       const result = await root.auth.callAction("plugin-token.create", { name }, { timeoutMs: 12000 });
@@ -268,7 +268,7 @@
       const tokenInput = qs("createdPluginToken");
       if (tokenInput) tokenInput.value = result.token || "";
       if (panel) panel.hidden = false;
-      setStatus("Activation token created. Copy it into the VS Code extension.", "success");
+      setStatus("Connection token created. Copy it into the VS Code extension.", "success");
       await loadPluginTokens("");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not create an extension token yet.", "error");
@@ -281,11 +281,11 @@
   async function revokePluginToken(id) {
     const tokenId = String(id || "").trim();
     if (!tokenId) return;
-    setStatus("Revoking extension activation token...", "warning");
-    showLoader("Revoking activation token", "Disconnecting this token from future extension access.");
+    setStatus("Revoking extension connection token...", "warning");
+    showLoader("Revoking connection token", "Disconnecting this token from future account reporting.");
     try {
       await root.auth.callAction("plugin-token.revoke", { id: tokenId }, { timeoutMs: 12000 });
-      setStatus("Extension activation token revoked.", "success");
+      setStatus("Extension connection token revoked.", "success");
       await loadPluginTokens("");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not revoke the extension token yet.", "error");
@@ -300,13 +300,13 @@
     if (!token) return;
     try {
       await navigator.clipboard.writeText(token);
-      setStatus("Activation token copied.", "success");
+      setStatus("Connection token copied.", "success");
     } catch {
       if (input) {
         input.focus();
         input.select();
       }
-      setStatus("Select and copy the activation token.", "warning");
+      setStatus("Select and copy the connection token.", "warning");
     }
   }
 

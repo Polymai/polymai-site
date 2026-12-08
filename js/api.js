@@ -68,7 +68,10 @@
       }
       if (body.dbField) extras.push(body.dbField);
       const suffix = extras.length ? " (" + extras.join(", ") + ")" : "";
-      throw new Error((body.message || body.error || "Request failed.") + suffix);
+      const error = new Error((body.message || body.error || "Request failed.") + suffix);
+      error.code = body.error || body.code;
+      error.status = response.status;
+      throw error;
     }
     return body;
   }

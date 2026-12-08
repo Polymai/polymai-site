@@ -20,7 +20,7 @@
     const checkout = new URLSearchParams(location.search).has("checkout");
     const linkedPanel = document.getElementById(fragment)?.closest('[role="tabpanel"]');
     const product = linkedPanel?.id || (checkout ? "vs-code" : history.state?.accountProduct || saved);
-    const active = product === "vs-code" ? "vs-code" : "teams-downloads";
+    const active = tabs.some(tab => tab.getAttribute("aria-controls") === product) ? product : "teams-downloads";
     show(active);
     history.replaceState({ ...history.state, accountProduct: active }, "");
   }

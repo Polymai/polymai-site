@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="data/supabaseConfig.js"></script>
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
@@ -281,7 +282,7 @@
               </section>
               <section>
                 <h4>6. Recipients and Providers</h4>
-                <p>Supabase supports Polymai account authentication, database records, and server-side functions. Resend may deliver account or system email. Stripe will process checkout, subscription, and invoice data when paid packages are enabled. GitHub Pages hosts the public website. One.com hosts email for polymai.com addresses, such as info@polymai.com, including support messages and their attachments. Google Fonts currently delivers the website font and may receive browser and network information such as IP address. These providers process data under their own applicable roles and agreements.</p>
+                <p>Supabase supports Polymai account authentication, database records, and server-side functions. Messages sent through the contact form while signed in are saved to the sender’s Polymai account. One.com delivers contact enquiries and any email copy requested by the sender. Resend may deliver account or system email. Stripe will process checkout, subscription, and invoice data when paid packages are enabled. GitHub Pages hosts the public website. One.com hosts email for polymai.com addresses, such as info@polymai.com, including support messages and their attachments. Google Fonts currently delivers the website font and may receive browser and network information such as IP address. These providers process data under their own applicable roles and agreements.</p>
                 <p>Customer-selected AI, repository, database, payment, email, and hosting providers receive data directly from the Customer's device or account when the Customer uses them. CarbMind does not select their independent purposes or control their terms.</p>
               </section>
               <section>
@@ -753,6 +754,7 @@
           <span>Polymai</span>
         </a>
         <nav class="footer-links" aria-label="Footer links">
+          <a href="contact.html">Contact</a>
           <a href="account.html">Account</a>
           <a href="legal.html">Legal</a>
           <a href="developers.html">Developers</a>
@@ -769,7 +771,9 @@
       </div>
     </footer>
 
-    <script src="js/navigation.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/auth.js?v=contact-copies"></script>
+    <script src="js/navigation.js?v=sent-menu"></script>
     <script src="js/legalDocs.js"></script>
     <script src="js/infoCards.js"></script>
     <script src="js/reveal.js"></script>

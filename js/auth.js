@@ -39,7 +39,11 @@
     return new URL(path, baseUrl).toString();
   }
 
-  async function getSession() {
+  async function getSession({ allowGuest = false } = {}) {
+    if (allowGuest && !window.supabase) {
+      const key = config.supabase?.authStorageKey || config.storageKey("auth");
+      if (!localStorage.getItem(key)) return null;
+    }
     const auth = getClient();
     const { data, error } = await auth.auth.getSession();
     if (error) throw error;

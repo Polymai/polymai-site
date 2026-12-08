@@ -1,0 +1,109 @@
+(function () {
+  const form = document.getElementById("contactForm");
+  const { topic, email, message, answer, website, sendCopy } = form.elements;
+  const button = form.querySelector("button");
+  const status = document.getElementById("contactStatus");
+  function showSendError(error, enquiry) {
+    const problems = {
+      "invalid-contact": "Check the topic, email address and message, then try again.",
+      "invalid-captcha": "Check the answer to the quick check and try again.",
+      "not-authenticated": "Your session expired. Sign in again to save this message to your account.",
+      "unknown-action": "The contact form is temporarily unavailable.",
+      "setup-required": "Email sending is not configured for this form yet.",
+      "email-unavailable": "We couldn’t confirm delivery. Your message is still here."
+    };
+    const detail = Object.hasOwn(problems, error.code) ? problems[error.code] :
+      (error.status === 429 ? "Too many requests. Please try again later." :
+        "We could not confirm submission. Check your connection and try again.");
+    const fallback = document.createElement("a");
+    const subject = "Polymai: " + topic.selectedOptions[0].textContent;
+    fallback.href = "mailto:info@polymai.com?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(enquiry.message);
+    fallback.textContent = "Open this message in your email app";
+    status.classList.add("is-error");
+    status.replaceChildren(detail + " ", fallback, ".");
+  }
+
+  const hints = {
+    "m365-demo": "Tell us what you would like to see, your time zone and times that suit you.",
+    "vs-code": "What would you like to know about building with the extension?",
+    investment: "Tell us a little about your interest in Polymai."
+  };
+  const initialTopic = new URLSearchParams(location.search).get("topic");
+  if (Object.hasOwn(hints, initialTopic)) topic.value = initialTopic;
+  function showHint() {
+    document.getElementById("topicHint").textContent = hints[topic.value] || "What would you like to discuss?";
+  }
+  topic.addEventListener("change", showHint);
+  showHint();
+
+  const addend = 3 + Math.floor(Math.random() * 4) * 2;
+  const sum = 4 + addend;
+  document.getElementById("contactCheck").textContent = "Quick check: 4 + " + addend + " = ?";
+  let displayedUserId = null;
+  const sessionReady = window.Polymai.auth.getSession({ allowGuest: true }).then(session => {
+    if (session?.user) {
+      displayedUserId = session.user.id;
+      if (!email.value) email.value = session.user.email || "";
+      document.getElementById("contactPrivacy").textContent = "Your sent message will be saved in your Polymai account.";
+    }
+  }).catch(() => {}).finally(() => { button.disabled = false; });
+  let previousPayload;
+  let requestId;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    if (answer.value.trim() !== String(sum)) {
+      answer.setCustomValidity("Check your answer.");
+      answer.reportValidity();
+      answer.setCustomValidity("");
+      return;
+    }
+    const enquiry = { topic: topic.value, email: email.value.trim(), message: message.value.trim(), sendCopy: sendCopy.checked };
+    if (!enquiry.message) {
+      message.setCustomValidity("Enter your message.");
+      message.reportValidity();
+      message.setCustomValidity("");
+      return;
+    }
+    const contents = JSON.stringify(enquiry);
+    if (contents !== previousPayload) {
+      requestId = crypto.randomUUID();
+      previousPayload = contents;
+    }
+    const payload = { ...enquiry, requestId, challenge: "sum-" + sum, answer: answer.value, website: website.value };
+    for (const field of form.elements) field.disabled = true;
+    status.classList.remove("is-error", "is-success");
+    status.textContent = "Sending your message...";
+    try {
+      await sessionReady;
+      const session = await window.Polymai.auth.getSession({ allowGuest: true });
+      if (displayedUserId && session?.user?.id !== displayedUserId) {
+        throw Object.assign(new Error(), { code: "not-authenticated" });
+      }
+      const result = await window.Polymai.api.callAction(session ? "contact.send-account" : "contact.send", payload, {
+        timeoutMs: 90000,
+        headers: session ? { Authorization: "Bearer " + session.access_token } : {}
+      });
+      if (result.ok !== true) throw new Error("Unconfirmed submission");
+      message.value = "";
+      answer.value = "";
+      previousPayload = undefined;
+      status.classList.add("is-success");
+      status.textContent = "Message sent. We will reply to " + enquiry.email + ".";
+      if (enquiry.sendCopy) status.append(result.copySent ? " A copy was sent to your email." : " We could not confirm your email copy.");
+      if (result.saved) {
+        const history = document.createElement("a");
+        history.href = "sent-messages.html";
+        history.textContent = "View in your account";
+        status.append(" ", history);
+      } else if (session) {
+        status.append(" We could not confirm that it was saved to your account.");
+      }
+    } catch (error) {
+      showSendError(error, enquiry);
+    } finally {
+      for (const field of form.elements) field.disabled = false;
+    }
+  });
+})();

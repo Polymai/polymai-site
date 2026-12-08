@@ -9,6 +9,7 @@
 - [Windows coding agents](https://polymai.com/microsoft-365.html#connect): Optional Polymai Connect for Windows x64 connects the builder to a locally installed, signed-in Codex or Claude Code. The Copilot path works without Connect.
 - [Storage and AI requests](https://polymai.com/microsoft-365.html#privacy): Apps and business records are stored in the organisation's SharePoint tenant. Some features also use OneDrive. AI requests go to the selected provider.
 - [Sharing and continued development](https://polymai.com/microsoft-365.html#co-builders): For a project supporting co-builders, grant the colleague co-builder access so they can open the shared source and conversation and publish to the same app link.
+- [Book a live demo](https://polymai.com/contact.html?topic=m365-demo): Request a walkthrough using the contact form without a Polymai account.
 - [Install in Teams](https://polymai.com/microsoft-365.html#support): An administrator downloads the SharePoint package, deploys it to the organisation's app catalog, adds it to Teams and arranges API permission approval. Users then find Polymai under Apps in their organisation.
 - [Screenshots of generated apps](https://polymai.com/microsoft-365.html#screens)
 - [Microsoft 365 privacy notice](https://polymai.com/legal.html#microsoft-365-privacy)
@@ -17,8 +18,8 @@
 
 - [Extension workflow](https://polymai.com/developers.html): Polymai scopes the project and prepares coding tasks. The developer runs Codex, Claude Code or another compatible coding agent, then uses Polymai to preview the app, check it and provision the services it needs.
 - [Install the extension](https://marketplace.visualstudio.com/items?itemName=Polymai.polymai)
-- [Build requirements](https://polymai.com/developers.html#full-build-requirements): A complete build uses a Polymai account and extension activation token, a planning model and a coding agent. Service accounts such as Supabase, Stripe and GitHub are needed according to the app's features.
-- [VS Code plans and limits](https://polymai.com/pricing.html): The VS Code Free plan includes up to ten new apps per month. Users pay their external providers separately. Pro and Studio are planned.
+- [Build requirements](https://polymai.com/developers.html#full-build-requirements): Planning uses Codex with ChatGPT sign-in, a supported API key or a local model. A Polymai account token is optional and registers new apps built while connected. Service accounts such as Supabase, Stripe and GitHub are needed according to the app's features.
+- [VS Code plans and limits](https://polymai.com/pricing.html): The VS Code Free plan includes up to ten new app registrations per month. Users pay their external providers separately. Pro and Studio are planned.
 - [Credential handling](https://polymai.com/developers.html#credential-security): The extension uses VS Code SecretStorage for local provider credentials.
 - [Recorded build and live demo](https://polymai.com/#build-demo): Logo72 AI is a branding studio built from a plain-language brief.
 - [Example apps](https://polymai.com/examples.html)
