@@ -4729,7 +4729,8 @@ select option, select optgroup, input::placeholder, textarea::placeholder {
   .account-product-tabs a { padding-inline: 6px; gap: 4px; white-space: nowrap; }
 }
 @media (max-width: 22.5em) {
-  .account-product-tabs .account-icon { display: none; }
+  .account-product-tabs { padding: 2px; gap: 2px; }
+  .account-product-tabs a { padding-inline: 3px; gap: 3px; }
 }
 @media (max-width: 18em) {
   .account-product-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
