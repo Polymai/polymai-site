@@ -83,7 +83,13 @@
     media = dialog.querySelector('[name="external-media"]');
     gallery = dialog.querySelector('[name="gallery-storage"]');
     const footer = document.querySelector(".footer-links");
-    footer?.insertAdjacentHTML("beforeend", '<button type="button" class="cookie-footer" data-cookie-settings>Cookie settings</button>');
+    footer?.insertAdjacentHTML("beforeend", `
+      <button type="button" class="cookie-footer" data-cookie-settings aria-label="Cookie settings" title="Cookie settings" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M21.5 11.6a5.1 5.1 0 0 1-5.8-4.5 4.7 4.7 0 0 1-4.6-4.5A9.5 9.5 0 1 0 21.5 11.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <g fill="currentColor"><circle cx="7.5" cy="10" r="1.2"/><circle cx="10.5" cy="16.5" r="1.3"/><circle cx="14" cy="12.5" r="1"/></g>
+        </svg>
+      </button>`);
     document.addEventListener("click", event => {
       if (event.target.closest("[data-cookie-settings]")) { openSettings(); return; }
       const action = event.target.closest("[data-choice]")?.dataset.choice;
