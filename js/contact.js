@@ -1,5 +1,28 @@
 (function () {
   const form = document.getElementById("contactForm");
+  const accountPanel = form.closest("#messages");
+  form.insertAdjacentHTML("afterbegin", `<label class="field"><span>What brings you here?</span>
+  <select name="topic" required>
+    <option value="" disabled selected>Choose a topic</option>
+    <option value="m365-demo">Microsoft 365 live demo</option>
+    <option value="vs-code">VS Code extension question</option>
+    <option value="investment">Investment enquiry</option>
+  </select>
+</label>
+<label class="field"><span>Your email</span>
+  <input name="email" type="email" autocomplete="email" maxlength="160" required>
+</label>
+<label class="field"><span>Your message</span>
+  <textarea name="message" rows="5" maxlength="3000" required aria-describedby="topicHint"></textarea>
+  <small class="field-hint" id="topicHint">What would you like to discuss?</small>
+</label>
+<label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="field"><span id="contactCheck">Quick check</span>
+  <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+</label>
+<label class="contact-copy"><input type="checkbox" name="sendCopy"> Email me a copy</label>
+<p class="field-hint"><span id="contactPrivacy">We use your email to reply to this enquiry.</span> <a class="contact-link" href="legal.html#privacy">Privacy notice</a></p>
+<button type="submit" class="button button-primary" disabled>Send message</button>`);
   const { topic, email, message, answer, website, sendCopy } = form.elements;
   const button = form.querySelector("button");
   const status = document.getElementById("contactStatus");
@@ -20,8 +43,9 @@
     fallback.href = "mailto:info@polymai.com?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(enquiry.message);
     fallback.textContent = "Open this message in your email app";
+    fallback.className = "contact-link";
     status.classList.add("is-error");
-    status.replaceChildren(detail + " ", fallback, ".");
+    status.replaceChildren(detail + " ", fallback);
   }
 
   const hints = {
@@ -31,6 +55,20 @@
   };
   const initialTopic = new URLSearchParams(location.search).get("topic");
   if (Object.hasOwn(hints, initialTopic)) topic.value = initialTopic;
+  const composer = document.getElementById("caseComposer");
+  const newCase = document.getElementById("newCase");
+  function showComposer(open) {
+    composer.hidden = !open;
+    newCase.setAttribute("aria-expanded", String(open));
+    newCase.textContent = open ? "Close form" : "New case";
+  }
+  if (accountPanel) {
+    showComposer(new URLSearchParams(location.search).has("compose") || !!topic.value);
+    newCase.addEventListener("click", () => {
+      showComposer(composer.hidden);
+      if (!composer.hidden) topic.focus();
+    });
+  }
   function showHint() {
     document.getElementById("topicHint").textContent = hints[topic.value] || "What would you like to discuss?";
   }
@@ -43,9 +81,27 @@
   let displayedUserId = null;
   const sessionReady = window.Polymai.auth.getSession({ allowGuest: true }).then(session => {
     if (session?.user) {
+      if (!accountPanel && !message.value) {
+        const url = new URL("account.html", location.href);
+        url.searchParams.set("compose", "1");
+        if (topic.value) url.searchParams.set("topic", topic.value);
+        url.hash = "messages";
+        location.replace(url.href);
+        return;
+      }
       displayedUserId = session.user.id;
       if (!email.value) email.value = session.user.email || "";
-      document.getElementById("contactPrivacy").textContent = "Your sent message will be saved in your Polymai account.";
+      if (accountPanel && email.value && email.validity.valid) {
+        const label = email.closest("label");
+        const disclosure = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Reply address";
+        disclosure.className = "case-reply-address";
+        label.replaceWith(disclosure);
+        disclosure.append(summary, label);
+        email.addEventListener("invalid", () => { disclosure.open = true; });
+      }
+      button.textContent = accountPanel ? "Send case" : "Send message";
     }
   }).catch(() => {}).finally(() => { button.disabled = false; });
   let previousPayload;
@@ -78,7 +134,7 @@
     try {
       await sessionReady;
       const session = await window.Polymai.auth.getSession({ allowGuest: true });
-      if (displayedUserId && session?.user?.id !== displayedUserId) {
+      if ((accountPanel && !session?.user) || (displayedUserId && session?.user?.id !== displayedUserId)) {
         throw Object.assign(new Error(), { code: "not-authenticated" });
       }
       const result = await window.Polymai.api.callAction(session ? "contact.send-account" : "contact.send", payload, {
@@ -90,11 +146,19 @@
       answer.value = "";
       previousPayload = undefined;
       status.classList.add("is-success");
-      status.textContent = "Message sent. We will reply to " + enquiry.email + ".";
+      status.textContent = accountPanel ? "Case sent. We’ll reply by email." : "Message sent. We will reply to " + enquiry.email + ".";
       if (enquiry.sendCopy) status.append(result.copySent ? " A copy was sent to your email." : " We could not confirm your email copy.");
-      if (result.saved) {
+      if (result.saved && accountPanel) {
+        showComposer(false);
+        newCase.focus({ preventScroll: true });
+        form.reset();
+        email.value = session.user.email || "";
+        showHint();
+        accountPanel.dispatchEvent(new Event("case-sent"));
+      } else if (result.saved) {
         const history = document.createElement("a");
-        history.href = "sent-messages.html";
+        history.href = "account.html#messages";
+        history.className = "contact-link";
         history.textContent = "View in your account";
         status.append(" ", history);
       } else if (session) {

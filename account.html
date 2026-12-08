@@ -18,7 +18,7 @@
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/components.css?v=contact-copies">
+    <link rel="stylesheet" href="css/components.css?v=account-cases">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
@@ -72,11 +72,30 @@
       </section>
 
       <div class="account-product-switch">
-        <div class="account-product-tabs" role="tablist" aria-label="Your products">
+        <div class="account-product-tabs" role="tablist" aria-label="Account sections">
           <button type="button" role="tab" id="tab-m365" aria-controls="teams-downloads" aria-selected="true"><svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>Microsoft 365</button>
           <button type="button" role="tab" id="tab-vscode" aria-controls="vs-code" aria-selected="false" tabindex="-1"><svg class="account-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-2 18"/></svg>VS Code extension</button>
+          <button type="button" role="tab" id="tab-messages" aria-controls="messages" aria-selected="false" tabindex="-1">Messages</button>
         </div>
       </div>
+
+      <section class="section account-grid-section" id="messages" role="tabpanel" aria-labelledby="tab-messages" tabindex="0" hidden>
+        <div class="account-grid">
+          <article class="account-panel account-wide-panel account-messages">
+            <div class="account-panel-head case-header">
+              <h2>Your cases</h2>
+              <button class="button button-primary" type="button" id="newCase" aria-expanded="false" aria-controls="caseComposer">New case</button>
+            </div>
+            <div id="caseComposer" hidden>
+              <form class="contact-form" id="contactForm" method="post"></form>
+            </div>
+            <p class="form-status" role="status" id="contactStatus"></p>
+            <div id="contactHistory"></div>
+            <p class="account-muted" id="contactHistoryStatus" role="status">Loading your cases?</p>
+            <button class="button button-secondary" type="button" id="moreContactHistory" hidden>Show more</button>
+          </article>
+        </div>
+      </section>
 
       <section class="section account-grid-section" id="teams-downloads" role="tabpanel" aria-labelledby="tab-m365" tabindex="0">
         <div class="account-grid">
@@ -275,11 +294,13 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/navigation.js?v=sent-menu"></script>
+    <script src="js/navigation.js?v=account-cases"></script>
     <script src="js/releaseDownloads.js?v=1.0.222"></script>
     <script src="js/imageLightbox.js"></script>
     <script src="js/accountProducts.js?v=messages"></script>
     <script src="js/account.js?v=messages"></script>
+    <script src="js/sentMessages.js?v=account-cases"></script>
+    <script src="js/contact.js?v=account-cases"></script>
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>
   </body>

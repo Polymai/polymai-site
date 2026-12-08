@@ -21,18 +21,31 @@
       if (current?.user?.id !== session.user.id) signIn();
     });
     const historyList = qs("contactHistory");
+    const panel = qs("messages");
     const more = qs("moreContactHistory");
-    async function loadMessages() {
+    let revision = 0;
+    let retryFirstPage = false;
+    async function loadMessages(reset = false) {
+      const request = ++revision;
       more.disabled = true;
       try {
-        const result = await root.auth.callAction("contact.history", { offset: historyList.childElementCount });
+        const result = await root.auth.callAction("contact.history", { offset: reset ? 0 : historyList.childElementCount });
+        if (request !== revision) return;
+        if (reset) historyList.replaceChildren();
+        retryFirstPage = false;
         for (const item of result.messages) {
           const entry = document.createElement("details");
           const title = document.createElement("summary");
           const date = document.createElement("time");
           date.dateTime = item.created_at;
           date.textContent = new Date(item.created_at).toLocaleDateString(undefined, { dateStyle: "medium" });
-          title.append(item.topic, " ", date);
+          const subject = document.createElement("span");
+          subject.className = "case-subject";
+          subject.textContent = item.topic;
+          const excerpt = document.createElement("span");
+          excerpt.className = "case-excerpt";
+          excerpt.textContent = item.message;
+          title.append(subject, date, excerpt);
           const body = document.createElement("p");
           body.textContent = item.message;
           const sender = document.createElement("small");
@@ -40,17 +53,27 @@
           entry.append(title, sender, body);
           historyList.append(entry);
         }
-        setText("contactHistoryStatus", historyList.childElementCount ? "" : "Messages you send while signed in will appear here.");
+        setText("contactHistoryStatus", historyList.childElementCount ? "" : "You haven’t sent any cases yet.");
         more.hidden = !result.hasMore;
         more.textContent = "Show more";
       } catch {
-        setText("contactHistoryStatus", "Your messages could not be loaded.");
+        if (request !== revision) return;
+        retryFirstPage = reset;
+        setText("contactHistoryStatus", "Your cases could not be loaded.");
         more.textContent = "Try again";
         more.hidden = false;
-      } finally { more.disabled = false; }
+      } finally { if (request === revision) more.disabled = false; }
     }
-    more.addEventListener("click", loadMessages);
-    await loadMessages();
+    more.addEventListener("click", () => loadMessages(retryFirstPage));
+    panel.addEventListener("case-sent", () => loadMessages(true));
+    if (panel.hidden) {
+      const observer = new MutationObserver(() => {
+        if (panel.hidden) return;
+        observer.disconnect();
+        loadMessages(true);
+      });
+      observer.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    } else await loadMessages(true);
   }
   init();
 })();

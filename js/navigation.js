@@ -13,22 +13,6 @@
 
     if (!header || !toggle || !menu) return;
 
-    const accountLink = links.find(link => ["account.html", "login.html"].includes(link.getAttribute("href")));
-    if (accountLink && window.supabase && root.auth) {
-      const historyLink = document.createElement("a");
-      historyLink.href = "sent-messages.html";
-      historyLink.textContent = "Sent messages";
-      if (location.pathname.endsWith("/sent-messages.html")) {
-        historyLink.setAttribute("aria-current", "page");
-        historyLink.classList.add("is-active");
-      }
-      historyLink.addEventListener("click", () => setOpen(false));
-      root.auth.getClient().auth.onAuthStateChange((_event, session) => {
-        if (session?.user && !historyLink.isConnected) accountLink.before(historyLink);
-        if (!session?.user) historyLink.remove();
-      });
-    }
-
     function setOpen(isOpen) {
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");

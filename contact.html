@@ -17,7 +17,7 @@
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/components.css?v=contact-copies">
+    <link rel="stylesheet" href="css/components.css?v=account-cases">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
@@ -55,31 +55,9 @@
         <div class="contact-intro">
           <h1 id="contact-title">Contact Polymai</h1>
           <p>Request a live demo, ask about the VS Code extension, or talk to us about investing in Polymai.</p>
-          <a href="mailto:info@polymai.com">info@polymai.com</a>
+          <a class="contact-link" href="mailto:info@polymai.com">Email us directly</a>
         </div>
         <form class="lead-form contact-form" id="contactForm" method="post">
-          <label class="field"><span>What brings you here?</span>
-            <select name="topic" required>
-              <option value="" disabled selected>Choose a topic</option>
-              <option value="m365-demo">Microsoft 365 live demo</option>
-              <option value="vs-code">VS Code extension question</option>
-              <option value="investment">Investment enquiry</option>
-            </select>
-          </label>
-          <label class="field"><span>Your email</span>
-            <input name="email" type="email" autocomplete="email" maxlength="160" required>
-          </label>
-          <label class="field"><span>Your message</span>
-            <textarea name="message" rows="5" maxlength="3000" required aria-describedby="topicHint"></textarea>
-            <small class="field-hint" id="topicHint">What would you like to discuss?</small>
-          </label>
-          <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="field"><span id="contactCheck">Quick check</span>
-            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-          </label>
-          <label class="contact-copy"><input type="checkbox" name="sendCopy"> Email me a copy</label>
-          <p class="field-hint"><span id="contactPrivacy">We use your email to reply to this enquiry.</span> <a href="legal.html#privacy">Privacy notice</a></p>
-          <button type="submit" class="button button-primary" disabled>Send message</button>
           <noscript>Email info@polymai.com to contact us.</noscript>
           <p class="form-status" role="status" id="contactStatus"></p>
         </form>
@@ -110,10 +88,10 @@
     </footer>
 
     <script src="js/api.js?v=contact-errors"></script>
-    <script src="js/navigation.js?v=sent-menu"></script>
+    <script src="js/navigation.js?v=account-cases"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/auth.js?v=contact-copies"></script>
-    <script src="js/contact.js?v=contact-copies"></script>
+    <script src="js/contact.js?v=account-cases"></script>
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>
   </body>
