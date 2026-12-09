@@ -1191,6 +1191,41 @@ select option, select optgroup, input::placeholder, textarea::placeholder {
   margin-bottom: 10px;
 }
 
+.product-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-block: 24px 40px;
+}
+.product-example {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.product-example[id], .demo-hero[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
+.product-example > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
+}
+.product-example > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 28px);
+}
+.product-example :is(h3, p) { margin: 0; }
+.product-example p:not(.eyebrow) { margin-bottom: 8px; color: var(--ink-soft); }
+.product-example a { margin-top: auto; gap: 8px; }
+
 .example-carousel {
   display: grid;
   gap: 14px;

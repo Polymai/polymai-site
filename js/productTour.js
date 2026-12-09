@@ -21,7 +21,7 @@
     frame.title = "Live Polymai.com website";
     frame.loading = "lazy";
     frame.referrerPolicy = "no-referrer";
-    frame.src = "https://polymai.com/?preview=workspace&v=embedded-permissions";
+    frame.src = "./index.html?preview=workspace";
     preview.append(frame);
     media.append(preview);
 
@@ -67,7 +67,7 @@
     if (count === previous) return;
     previous = count;
     cards.forEach((card, index) => {
-      const shown = index < count && index >= count - (mobile.matches ? 2 : 3);
+      const shown = index < count && index >= count - (mobile.matches ? 1 : 2);
       card.classList.toggle("tour-current", index === count - 1);
       if (!shown && card.contains(document.activeElement)) overview.focus({ preventScroll: true });
       card.inert = !shown;

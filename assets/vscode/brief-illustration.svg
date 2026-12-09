@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="120" viewBox="0 0 216 120">
+  <rect width="216" height="120" rx="8" fill="#edf3ee"/>
+  <path d="M25 25h166v65H57l-16 13V90H25z" fill="#dbe7db"/>
+  <path d="M21 21h170a4 4 0 0 1 4 4v57a4 4 0 0 1-4 4H57l-17 13V86H25a4 4 0 0 1-4-4z" fill="#fffdf7" stroke="#668174" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#24483e">
+    <text x="35" y="49">Build a project tracker</text>
+    <text x="35" y="71">for our team.</text>
+  </g>
+  <path d="M128 57v17" stroke="#346e54" stroke-width="2"/>
+</svg>

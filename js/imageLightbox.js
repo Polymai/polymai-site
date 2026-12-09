@@ -45,7 +45,7 @@
       figure.tabIndex = 0;
       figure.setAttribute("role", "button");
       const alt = figure.querySelector("img")?.alt || "";
-      figure.setAttribute("aria-label", "Enlarge screenshot: " + alt);
+      figure.setAttribute("aria-label", "Enlarge image: " + alt);
       figure.addEventListener("click", () => open(figure));
       figure.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {

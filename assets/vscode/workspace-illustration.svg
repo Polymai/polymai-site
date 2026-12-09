@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="120" viewBox="0 0 216 120">
+  <rect width="216" height="120" rx="8" fill="#edf3ee"/>
+  <path d="M19 38a4 4 0 0 1 4-4h39l9 9h43v55H19z" fill="#c6d9ca" stroke="#668174" stroke-linejoin="round"/>
+  <path d="M18 48h98l-8 50H23z" fill="#e0eade" stroke="#668174" stroke-linejoin="round"/>
+  <rect x="69" y="23" width="128" height="70" rx="6" fill="#dbe7db"/>
+  <rect x="66" y="19" width="128" height="70" rx="6" fill="#fffdf7" stroke="#668174"/>
+  <path d="M76 54h107" stroke="#d7e2d5"/>
+  <g fill="#346e54"><circle cx="82" cy="38" r="6"/><circle cx="82" cy="70" r="6"/></g>
+  <path d="m79 38 2 2 4-5m-6 35 2 2 4-5" fill="none" stroke="#fffdf7" stroke-linecap="round"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#24483e"><text x="96" y="43">Project files</text><text x="96" y="75">Build plan</text></g>
+</svg>

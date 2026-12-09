@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="120" viewBox="0 0 216 120">
+  <rect width="216" height="120" rx="8" fill="#edf3ee"/>
+  <path d="M64 60h56" stroke="#5a836e" stroke-width="2"/>
+  <circle cx="91" cy="60" r="7" fill="#edf3ee"/><circle cx="91" cy="60" r="4" fill="#346e54"/>
+  <rect x="16" y="35" width="52" height="50" rx="8" fill="#fffdf7" stroke="#668174"/>
+  <g stroke="#24483e" fill="#24483e">
+    <path d="M30 48h24v24H30zM42 48v24M30 60h24" stroke-width="2" fill="none"/>
+    <g id="nodes"><circle cx="30" cy="48" r="2.8"/><circle cx="42" cy="48" r="2.8"/><circle cx="54" cy="48" r="2.8"/></g>
+    <use href="#nodes" y="12"/><use href="#nodes" y="24"/>
+  </g>
+  <rect x="114" y="26" width="87" height="68" rx="6" fill="#24483e"/>
+  <path d="m126 38 4 4-4 4m8 0h5" fill="none" stroke="#bde3bc" stroke-width="1.6"/>
+  <g font-family="Arial, sans-serif"><text x="125" y="64" font-size="15" fill="#fffdf7">Codex</text><text x="125" y="81" font-size="10" fill="#d4e5d7">ChatGPT sign-in</text></g>
+</svg>

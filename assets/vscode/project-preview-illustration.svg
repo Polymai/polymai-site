@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="120" viewBox="0 0 216 120">
+  <rect width="216" height="120" rx="8" fill="#edf3ee"/>
+  <rect x="20" y="15" width="180" height="97" rx="6" fill="#dbe7db"/>
+  <rect x="16" y="10" width="182" height="98" rx="6" fill="#fffdf7" stroke="#668174"/>
+  <path d="M17 33h180" fill="none" stroke="#cdd9ce"/>
+  <g fill="#8ca796"><circle cx="26" cy="22" r="1.6"/><circle cx="32" cy="22" r="1.6"/><circle cx="38" cy="22" r="1.6"/></g>
+  <text x="49" y="26" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#24483e">Projects</text>
+  <path d="M26 58h162M26 80h162" fill="none" stroke="#e0e6dc"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#253e34">
+    <text x="27" y="51">Website</text><text x="27" y="73">Pilot</text><text x="27" y="95">Launch</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="10.5" fill="#506759">
+    <text x="139" y="51">Done</text><text x="139" y="73">Active</text><text x="139" y="95">Planned</text>
+  </g>
+  <circle cx="129" cy="47" r="5" fill="#346e54"/>
+  <path d="m126.5 47 1.6 1.7 3.2-3.5" fill="none" stroke="white" stroke-linecap="round"/>
+  <circle cx="129" cy="69" r="4.3" fill="#f5ecd0" stroke="#94732f"/>
+  <path d="M129 65a4 4 0 0 1 0 8z" fill="#94732f"/>
+  <circle cx="129" cy="91" r="4.3" fill="none" stroke="#91a198"/>
+</svg>

@@ -21,7 +21,7 @@
 - [Build requirements](https://polymai.com/developers.html#full-build-requirements): Planning uses Codex with ChatGPT sign-in, a supported API key or a local model. A Polymai account token is optional and registers new apps built while connected. Service accounts such as Supabase, Stripe and GitHub are needed according to the app's features.
 - [VS Code plans and limits](https://polymai.com/pricing.html): The VS Code Free plan includes up to ten new app registrations per month. Users pay their external providers separately. Pro and Studio are planned.
 - [Credential handling](https://polymai.com/developers.html#credential-security): The extension uses VS Code SecretStorage for local provider credentials.
-- [Recorded build and live demo](https://polymai.com/#build-demo): Logo72 AI is a branding studio built from a plain-language brief.
+- [Recorded build and live demo](https://polymai.com/examples.html#logo72): Logo72 AI is a branding studio built from a plain-language brief.
 - [Example apps](https://polymai.com/examples.html)
 
 ## Company and support

@@ -111,7 +111,7 @@
         <div class="section-heading" data-reveal>
           <p class="eyebrow">Examples</p>
           <h1>Live apps built with Polymai.</h1>
-          <p>Explore <a href="index.html#build-demo">the Logo72 AI build and live app</a>, or see a <a href="microsoft-365.html#screens">project portfolio and team questionnaire in Teams</a>.</p>
+          <p>Explore <a href="#logo72">the Logo72 AI build and live app</a>, or see a <a href="microsoft-365.html#screens">project portfolio and team questionnaire in Teams</a>.</p>
         </div>
       </section>
 
@@ -152,6 +152,72 @@
           <p id="galleryErrorText">Refresh the page or try again later.</p>
         </div>
       </section>
+      <section class="demo-hero" id="logo72" aria-labelledby="build-demo-title">
+        <div class="demo-hero-inner">
+          <div class="demo-hero-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Example app</p>
+              <h2 id="build-demo-title">How we built Logo72 AI with Polymai</h2>
+            </div>
+            <div class="demo-hero-intro">
+              <p>Watch us build a branding studio from one prompt, or try the finished app.</p>
+              <div class="demo-hero-actions" aria-label="Logo72 AI demo links">
+                <a class="button button-primary" href="https://polymai.github.io/logo72-ai/" target="_blank" rel="noreferrer" aria-label="Open the live Logo72 AI app (opens in a new tab)">
+                  Try the example app
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a class="button button-secondary" href="https://youtu.be/U-IyycP-5BE" target="_blank" rel="noreferrer" aria-label="Watch the Logo72 AI build on YouTube (opens in a new tab)">
+                  Watch the build
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-hero-grid">
+            <figure class="demo-video-card" data-reveal>
+              <div class="m365-window-bar" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="demo-video-frame">
+                <button type="button" class="cookie-media-button" data-video-choice data-cookie-settings>YouTube video settings</button>
+                <iframe
+                  hidden data-video-src="https://www.youtube-nocookie.com/embed/U-IyycP-5BE"
+                  title="Watch Polymai create the Logo72 AI branding SaaS"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption>
+                <span>Build recording</span>
+                Logo72 AI — from brief to working product
+              </figcaption>
+            </figure>
+
+            <aside class="demo-prompt-card" data-reveal aria-labelledby="demo-prompt-title">
+              <img class="demo-result-image" src="assets/logo72-app-preview.webp" width="1430" height="845" loading="lazy" alt="Logo72 AI, the branding studio we built for this demo.">
+              <details>
+                <summary id="demo-prompt-title">View the original prompt</summary>
+                <blockquote>
+                  <p>Build a really stylish AI branding SaaS called Logo72 AI. Users should sign up, choose one of three monthly packages, describe their business and preferred visual style, and generate four logo ideas.</p>
+                  <p>They can select a favorite and get a saved brand kit with the logo, colors, and font recommendations. Their previous branding projects should be available in a clean dashboard.</p>
+                  <p>Choose suitable package names, prices, generation limits, and features yourself. Use my connected Supabase, Stripe test mode, and OpenAI accounts. I am the only seller, so this is not a marketplace and should not use Stripe Connect.</p>
+                  <p>Make it feel like a premium design studio with an editorial off-white and black design, one acid-green accent, strong typography, subtle motion, and a custom generated hero image. On mobile, use a beautifully styled full-screen menu with centered navigation and CTA.</p>
+                </blockquote>
+              </details>
+              <div class="demo-prompt-result">
+                <span aria-hidden="true"></span>
+                <p><strong>Result:</strong> a live, service-connected SaaS with sign-in, packages, AI generation, payments, saved projects, and a responsive studio UI.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="site-footer">
