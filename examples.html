@@ -107,51 +107,6 @@
     </header>
 
     <main id="main">
-      <section class="section examples-page-hero">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Examples</p>
-          <h1>Live apps built with Polymai.</h1>
-          <p>Explore <a href="#logo72">the Logo72 AI build and live app</a>, or see a <a href="microsoft-365.html#screens">project portfolio and team questionnaire in Teams</a>.</p>
-        </div>
-      </section>
-
-      <section class="section gallery-section examples-page-section" id="gallery">
-        <div class="section-heading section-heading-row" data-reveal>
-          <div>
-            <p class="eyebrow">Browse</p>
-            <h2>Find a pattern close to your idea.</h2>
-          </div>
-          <p class="section-note" id="galleryCount">Loading builds...</p>
-        </div>
-
-        <div class="gallery-toolbar" data-reveal>
-          <label class="field field-search" for="gallerySearch">
-            <span>Search builds</span>
-            <input id="gallerySearch" type="search" autocomplete="off" aria-label="Search builds" placeholder="Portal, booking, dashboard">
-          </label>
-          <label class="field field-select" for="galleryTypeFilter">
-            <span>Build source</span>
-            <select id="galleryTypeFilter">
-              <option value="all">All build sources</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="state-line" id="galleryStatus" role="status" aria-live="polite">Loading gallery data...</div>
-        <div class="gallery-grid examples-page-grid" id="galleryGrid" aria-live="polite"></div>
-        <div class="gallery-more-row" data-reveal>
-          <button class="button button-secondary" id="galleryLoadMore" type="button">Show more builds</button>
-        </div>
-        <div class="empty-state" id="galleryEmpty" hidden>
-          <h3>No builds match that search.</h3>
-          <p>Try a broader use case or clear the filter.</p>
-          <button class="button button-secondary" id="clearGalleryFilters" type="button">Clear filters</button>
-        </div>
-        <div class="error-state" id="galleryError" hidden>
-          <h3>Gallery could not load.</h3>
-          <p id="galleryErrorText">Refresh the page or try again later.</p>
-        </div>
-      </section>
       <section class="demo-hero" id="logo72" aria-labelledby="build-demo-title">
         <div class="demo-hero-inner">
           <div class="demo-hero-heading" data-reveal>
@@ -218,6 +173,51 @@
         </div>
       </section>
 
+      <section class="section examples-page-hero">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Examples</p>
+          <h1>Live apps built with Polymai.</h1>
+          <p>Explore <a href="#logo72">the Logo72 AI build and live app</a>, or see a <a href="microsoft-365.html#screens">project portfolio and team questionnaire in Teams</a>.</p>
+        </div>
+      </section>
+
+      <section class="section gallery-section examples-page-section" id="gallery">
+        <div class="section-heading section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow">Browse</p>
+            <h2>Find a pattern close to your idea.</h2>
+          </div>
+          <p class="section-note" id="galleryCount">Loading builds...</p>
+        </div>
+
+        <div class="gallery-toolbar" data-reveal>
+          <label class="field field-search" for="gallerySearch">
+            <span>Search builds</span>
+            <input id="gallerySearch" type="search" autocomplete="off" aria-label="Search builds" placeholder="Portal, booking, dashboard">
+          </label>
+          <label class="field field-select" for="galleryTypeFilter">
+            <span>Build source</span>
+            <select id="galleryTypeFilter">
+              <option value="all">All build sources</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="state-line" id="galleryStatus" role="status" aria-live="polite">Loading gallery data...</div>
+        <div class="gallery-grid examples-page-grid" id="galleryGrid" aria-live="polite"></div>
+        <div class="gallery-more-row" data-reveal>
+          <button class="button button-secondary" id="galleryLoadMore" type="button">Show more builds</button>
+        </div>
+        <div class="empty-state" id="galleryEmpty" hidden>
+          <h3>No builds match that search.</h3>
+          <p>Try a broader use case or clear the filter.</p>
+          <button class="button button-secondary" id="clearGalleryFilters" type="button">Clear filters</button>
+        </div>
+        <div class="error-state" id="galleryError" hidden>
+          <h3>Gallery could not load.</h3>
+          <p id="galleryErrorText">Refresh the page or try again later.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
