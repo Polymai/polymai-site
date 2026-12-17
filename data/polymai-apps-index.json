@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T00:11:14.706Z",
+  "generatedAt": "2026-12-17T05:58:35.311Z",
   "source": "github:Polymai",
   "count": 46,
   "apps": [
@@ -752,12 +752,12 @@
       "industry": "Custom software",
       "summary": "Crypto Arbitrage Monitor V2 is a live Polymai app preview with an embeddable product surface and a full-screen example to inspect.",
       "description": "Crypto Arbitrage Monitor V2 is a live Polymai app preview with an embeddable product surface and a full-screen example to inspect.",
-      "status": "Live app",
-      "impact": "Open live app",
+      "status": "Needs check",
+      "impact": "Check publish",
       "url": "https://polymai.github.io/Crypto-Arbitrage-Monitor-v2/",
       "previewUrl": "https://polymai.github.io/Crypto-Arbitrage-Monitor-v2/",
-      "screenStatus": "ok",
-      "screenStatusCode": 200,
+      "screenStatus": "needs-check",
+      "screenStatusCode": 0,
       "publishedAt": "2026-04-10T21:20:56Z",
       "updatedAt": "2026-04-10T21:20:56Z",
       "repo": "Polymai/Crypto-Arbitrage-Monitor-v2",
