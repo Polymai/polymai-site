@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="css/components.css?v=compact-controls">
     <link rel="stylesheet" href="css/motion.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/microsoft-365.css?v=reading-type">
+    <link rel="stylesheet" href="css/microsoft-365.css?v=nine-apps">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -209,6 +209,9 @@
             <a class="button button-primary" href="contact.html?topic=m365-demo">Book a live demo</a>
             <a class="button button-secondary" href="account.html#teams-downloads">Get Polymai for Teams</a>
           </div>
+          <a class="m365-watch-link" href="#screens">Watch 9 apps in action
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg>
+          </a>
         </div>
       </section>
 
@@ -270,10 +273,23 @@
         <p class="m365-note" data-reveal>Read the <a href="legal.html#microsoft-365-privacy">Microsoft 365 Privacy Notice</a> and <a href="legal.html#microsoft-365-terms">Terms of Use</a>.</p>
       </section>
 
-      <section class="section m365-gallery-section" id="screens">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Product Screens</p>
-          <h2>From a sentence to a working app.</h2>
+      <section class="section m365-gallery-section" id="screens" aria-labelledby="screens-heading" tabindex="-1">
+        <div class="section-heading m365-film-heading" data-reveal>
+          <div>
+            <p class="eyebrow">App showcase</p>
+            <h2 id="screens-heading">Nine apps. One platform.</h2>
+          </div>
+          <p>See nine apps built with Polymai for Microsoft Teams, from a 3D ownership map to a workshop board.</p>
+        </div>
+        <div class="m365-film" data-reveal>
+          <a class="m365-film-poster" href="https://youtu.be/kWgwoCgJDVQ" target="_blank" rel="noopener noreferrer" aria-label="Watch nine apps built with Polymai on YouTube (4 minutes 11 seconds, opens in a new tab)">
+            <img src="assets/microsoft-365/nine-apps.jpg" width="1280" height="720" loading="lazy" alt="">
+            <span class="m365-play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.3l12 7.3a1.5 1.5 0 0 1 0 2.6l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg>
+            </span>
+            <span class="m365-duration"><span>Watch on YouTube ↗ · </span>4:11</span>
+          </a>
+          <iframe hidden title="Nine apps built with Polymai for Microsoft Teams" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="m365-gallery" data-reveal>
           <figure class="m365-shot" data-lightbox>
@@ -444,5 +460,6 @@
     <script src="js/reveal.js"></script>
     <script src="js/main.js"></script>
     <script src="js/imageLightbox.js"></script>
+    <script src="js/showcaseVideo.js"></script>
   </body>
 </html>
